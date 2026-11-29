@@ -400,7 +400,6 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
         ${roman(w) ? `<div class="rom">${esc(roman(w))}</div>` : ""}
         <p class="gl">${esc(gloss(w))}</p>
         ${urMean(w) ? `<div class="urm">${esc(urMean(w).split(/[،۔]/)[0])}</div>` : ""}
-        <div class="q">«${highlight(w.refs[0].quote.slice(0, 170), w.word, w.forms)}…»</div>
         <span class="go">Open the word →</span>
       </div></section>
       <section class="fade qotd" id="qotd"></section>

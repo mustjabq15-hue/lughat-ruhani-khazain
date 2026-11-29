@@ -517,7 +517,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       fetch("ocr/utrnet_chars.json").then(r => r.json())]);
     const bmp = await createImageBitmap(file), P = 8;
     const src = document.createElement("canvas"); src.width = bmp.width + 2 * P; src.height = bmp.height + 2 * P;
-    const sc = src.getContext("2d", { willReadFrequently: true }); sc.fillStyle = "#fff"; sc.fillRect(0, 0, src.width, src.height); sc.drawImage(bmp, P, P);
+    const sc = src.getContext("2d", { willReadFrequently: true }); sc.fillStyle = "#fff"; sc.fillRect(0, 0, src.width, src.height); sc.drawImage(bmp, P, P); bmp.close();             // the image itself is never saved or uploaded
     const W = src.width, H = src.height, px = sc.getImageData(0, 0, W, H).data, gray = new Float32Array(W * H);
     let sum = 0; for (let i = 0; i < W * H; i++) { gray[i] = 0.299 * px[4 * i] + 0.587 * px[4 * i + 1] + 0.114 * px[4 * i + 2]; sum += gray[i]; }
     if (sum / (W * H) < 128) {                                   // dark-mode screenshot: invert to dark text on white
@@ -576,6 +576,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       const f = img.files[0]; if (!f) return;
       try { const text = await readImage(f, say); document.getElementById("ptext").value = text.trim(); show(text, true); }
       catch (err) { console.warn(err); say("The image could not be read here. Paste the text instead."); }
+      finally { img.value = ""; }                                // let go of the picture as soon as it is read
     };
   }
 

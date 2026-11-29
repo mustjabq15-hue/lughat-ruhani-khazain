@@ -76,6 +76,14 @@ button { font: inherit; color: inherit; }
 .searchbox { margin-top: 14px; display: flex; align-items: center; gap: 10px; background: var(--card); color: var(--ink);
   border-radius: 16px; padding: 6px 12px 6px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18); border: 1px solid #c39a3e; }
 .searchbox input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: 18px var(--ur), var(--ui); padding: 10px 0; }
+.scanbtn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--gold-soft); color: var(--ink);
+  border-radius: 12px; padding: 6px 10px; cursor: pointer; font: 13px var(--ui); white-space: nowrap; }
+.scanbtn:hover { border-color: var(--gold); }
+.scan textarea { width: 100%; min-height: 140px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink);
+  padding: 10px 14px; font-size: 20px; resize: vertical; }
+.scanrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.scanrow .act { font-size: 14px; padding: 8px 16px; }
+.act.primary { background: #0e4a43; color: #e6c77a; border-color: #0e4a43; }
 .navrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
 .tab { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: var(--band-ink); border-radius: 99px;
   padding: 5px 14px; cursor: pointer; font: 14px var(--ui); display: inline-flex; gap: 6px; align-items: center; }
@@ -212,7 +220,9 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       </div>
     </div>
     <label class="searchbox"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <input id="q" type="search" placeholder="تلاش · Search a word" autocomplete="off"></label>
+      <input id="q" type="search" placeholder="تلاش · Search a word" autocomplete="off">
+      <button type="button" class="scanbtn" data-go="scan" title="Find words in a passage or screenshot" aria-label="Find words in a passage or screenshot">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 9h10M7 12h10M7 15h6"/></svg><span>Passage</span></button></label>
     <nav class="navrow" id="tabs" aria-label="Sections"></nav>
     <div class="navrow" id="ctx"></div>
   </div>
@@ -249,7 +259,8 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     const shown = p0.replace(/ہ/g, "ه").replace(/ۂ/g, "ۀ");
     return `<span class="nast">${esc(shown)}</span>${withVowels && a !== p0 ? `<span class="vow">${esc(a)}</span>` : ""}`;
   }
-  const roman = e => (e.platts && e.platts.translit) || (e.rekhta && e.rekhta.roman) || "";
+  // pronunciation chosen by 18_pron_fix.py ("" = no reliable Roman spelling, so none is shown)
+  const roman = e => e.roman !== undefined ? e.roman : ((e.rekhta && e.rekhta.roman) || (e.platts && e.platts.translit) || "");
   // English dictionary text: move grammar codes and bracketed etymology out of the meaning
   const POS = { "s.m.": "noun, masculine", "s.f.": "noun, feminine", "adj.": "adjective", "adv.": "adverb", "v.t.": "verb", "v.n.": "verb", "v.a.": "verb", "part.": "participle", "n.": "noun", "m.": "masculine", "f.": "feminine" };
   function cleanEn(t) {
@@ -471,6 +482,59 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   }
   aboutBtn.onclick = () => { aboutEl.hidden = !aboutEl.hidden; if (!aboutEl.hidden) drawAbout(); };
 
+  // ---------- find words in a pasted passage or a screenshot ----------
+  let formIndex = null;
+  function buildIndex() {
+    formIndex = new Map();
+    for (const e of ALL()) { if (e.kind === "muhawara") continue;
+      for (const f of [e.word, ...(e.forms || [])]) { const k = bare(f).replace(/\s+/g, ""); if (k.length >= 2 && !formIndex.has(k)) formIndex.set(k, e); } }
+  }
+  function findIn(text) {
+    if (!formIndex) buildIndex();
+    const toks = (String(text).match(/[؀-ۿ]+/g) || []).map(t => bare(t));
+    const found = new Map();
+    toks.forEach((t, i) => { const e = formIndex.get(t); if (e && !found.has(e.word)) found.set(e.word, { e, at: i }); });
+    for (const e of ALL()) {                                   // idioms: the words in order, last word any form of the verb
+      if (e.kind !== "muhawara") continue;
+      const ws = bare(e.word).split(/\s+/), last = ws[ws.length - 1].replace(/نا$/, "");
+      for (let i = 0; i + ws.length <= toks.length; i++) {
+        if (ws.slice(0, -1).every((w, j) => toks[i + j] === w) && toks[i + ws.length - 1].startsWith(last)) { if (!found.has(e.word)) found.set(e.word, { e, at: i }); break; }
+      }
+    }
+    return [...found.values()].sort((a, b) => a.at - b.at).map(x => x.e);
+  }
+  function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  async function readImage(file, say) {
+    say("Reading the image… the first time, the Urdu text reader downloads (about 10 MB).");
+    if (!window.Tesseract) await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
+    const worker = await Tesseract.createWorker("urd");
+    const { data } = await worker.recognize(file); await worker.terminate();
+    return data.text || "";
+  }
+  function scanView() {
+    setTabs(""); setCtx(`<button class="tab" data-back>← Back</button>`);
+    view.innerHTML = `<section class="fade"><h2 class="sec-h">${L("Find words in a passage", "عبارت کے مشکل الفاظ")}</h2>
+      <div class="scan"><textarea id="ptext" class="ur" placeholder="کتاب کی عبارت یہاں چسپاں کریں · Paste a passage from the books"></textarea>
+      <div class="scanrow"><button class="act primary" id="pgo" type="button">Find difficult words</button>
+        <!--OCR--><label class="act" for="pimg">Use a screenshot or photo</label><input type="file" id="pimg" accept="image/*" hidden><!--/OCR-->
+        <span class="src" id="pstat"></span></div></div>
+      <div id="pres"></div></section>`;
+    const say = m => { document.getElementById("pstat").textContent = m; };
+    const show = text => {
+      const hits = findIn(text), box = document.getElementById("pres");
+      say(hits.length ? `${hits.length} word${hits.length > 1 ? "s" : ""} from the glossary found.` : "No glossary words found in this passage.");
+      box.innerHTML = hits.length ? `<div class="rows" style="margin-top:16px">${hits.map(e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || urMean(e) || "")}</span>
+        <span class="m">${esc(roman(e))}${e.kind === "muhawara" ? " · idiom" : ""}</span></span><span class="w">${headHTML(e, false)}</span></button>`).join("")}</div>` : "";
+    };
+    document.getElementById("pgo").onclick = () => show(document.getElementById("ptext").value);
+    const img = document.getElementById("pimg");
+    if (img) img.onchange = async () => {
+      const f = img.files[0]; if (!f) return;
+      try { const text = await readImage(f, say); document.getElementById("ptext").value = text.trim(); show(text); }
+      catch { say("The image could not be read here. Paste the text instead."); }
+    };
+  }
+
   // ---------- routing: #w=word  #q=text  #c=category  #b=book  #l=letter  #books ----------
   function route() {
     view.onclick = null; ctx.onclick = null;
@@ -478,6 +542,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     if (k === "w" && byWord.has(v)) return wordView(byWord.get(v));
     if (k === "q") { qInput.value = v; return search(v); }
     if (k === "books") return books();
+    if (k === "scan") return scanView();
     if (k === "c") { const cat = CATS.find(c => c.k === v); if (cat) return list(`${L(cat.en, cat.ur)}`, ALL().filter(cat.f), "c=" + v); }
     if (k === "b") return list(`<span class="u">${esc(v)}</span>`, ALL().filter(e => e.refs.some(r => (r.book || e.book) === v)), "books");
     if (k === "l") return list(`<span class="u">${esc(v)}</span>`, ALL().filter(e => bare(e.word).startsWith(v)).sort((a, b) => bare(a.word).localeCompare(bare(b.word), "ur")));

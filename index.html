@@ -6,10 +6,10 @@
 <title>لغاتِ روحانی خزائن</title>
 <meta name="description" content="Difficult words and idioms from the books of the Promised Messiah, with Urdu and English meanings.">
 <style>
-/* Iran Nastaliq lacks Urdu letters (ہ ے ھ ٹ ڈ ڑ): title only. All Urdu text: Jameel Noori Nastaleeq.
+/* Iran Nastaliq has blank shapes for ہ ے ٹ ڈ ڑ ۂ ۓ: title only. All Urdu text: Gulzar (Urdu Nastaliq, OFL licence).
    Never put letter-spacing on Urdu: it breaks the joined letters. */
 @font-face { font-family: "RKTitle"; src: local("IranNastaliq"), local("Iran Nastaliq"), url("fonts/IranNastaliq.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "RKUrdu"; src: local("Jameel Noori Nastaleeq"), url("fonts/JameelNooriNastaleeq.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "RKUrdu"; src: url("fonts/Gulzar-Regular.ttf") format("truetype"); font-display: swap; }
 
 /* Layout: emerald manuscript band (title, ticker, search, tabs, page controls) above a gold edge; ivory page below. */
 :root {
@@ -17,7 +17,7 @@
   --emerald: #0e4a43; --emerald-2: #13645a; --gold: #b98e33; --gold-2: #e6c77a; --gold-soft: #f6ecd1;
   --rose: #b4473d; --rose-soft: #f8e5e0; --ok: #2c7a5b; --ok-soft: #e1f1e8; --link: #13645a;
   --band-ink: #f4ead2;
-  --ur: "RKUrdu", "Noto Nastaliq Urdu", serif;
+  --ur: "RKUrdu", "Gulzar", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", serif;
   --en: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --ui: -apple-system, "Segoe UI", system-ui, sans-serif;
   --shadow: 0 1px 2px rgba(20,30,25,.06), 0 10px 30px rgba(20,40,30,.08);
@@ -38,8 +38,11 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 va
 a { color: var(--link); text-decoration-color: var(--gold); text-underline-offset: 3px; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.ur { font-family: var(--ur); direction: rtl; text-align: right; line-height: 2.25; overflow-wrap: anywhere; }
+.ur { font-family: var(--ur); direction: rtl; text-align: right; line-height: 2.5; overflow-wrap: anywhere; }
 .u { font-family: var(--ur); letter-spacing: 0; text-transform: none; font-weight: normal; }
+/* headwords: Iran Nastaliq (no harakat) when the word has none of the letters it cannot draw; vowelled form below in Gulzar */
+.nast { font-family: "RKTitle", var(--ur); display: block; line-height: 1.9; }
+.vow { font-family: var(--ur); color: var(--gold); display: block; font-size: .36em; line-height: 1.9; margin-top: -.1em; }
 .wrap { max-width: 920px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
 /* ---------- header band ---------- */
@@ -236,6 +239,16 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   const LANG = { "عربی":"Arabic","فارسی":"Persian","ہندی":"Hindi","سنسکرت":"Sanskrit","انگریزی":"English","ترکی":"Turkish" };
   const langOf = e => (e.udb && LANG[e.udb.lang]) || (e.platts && e.platts.origin) || (e.rekhta && e.rekhta.origin) || "";
   const aerab = e => (e.udb && e.udb.aerab) || (e.rekhta && e.rekhta.aerab) || e.word;
+  // Display only: the stored text never changes. Iran Nastaliq draws ہ ے ٹ ڈ ڑ ۂ ۓ as blanks and gives
+  // ں ھ and a middle ہ Persian shapes, so those words stay in Gulzar.
+  const NOIR = /[ےۓٹڈڑںھ]|ہ(?=[\u0621-\u06FF])/;
+  const plain = t => String(t || "").replace(/[\u064B-\u065F\u0670]/g, "");
+  function headHTML(e, withVowels = true) {
+    const a = aerab(e), p0 = plain(a);
+    if (NOIR.test(p0)) return `<span class="ur-h">${esc(a)}</span>`;
+    const shown = p0.replace(/ہ/g, "ه").replace(/ۂ/g, "ۀ");
+    return `<span class="nast">${esc(shown)}</span>${withVowels && a !== p0 ? `<span class="vow">${esc(a)}</span>` : ""}`;
+  }
   const roman = e => (e.platts && e.platts.translit) || (e.rekhta && e.rekhta.roman) || "";
   // English dictionary text: move grammar codes and bracketed etymology out of the meaning
   const POS = { "s.m.": "noun, masculine", "s.f.": "noun, feminine", "adj.": "adjective", "adv.": "adverb", "v.t.": "verb", "v.n.": "verb", "v.a.": "verb", "part.": "participle", "n.": "noun", "m.": "masculine", "f.": "feminine" };
@@ -309,7 +322,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     view.innerHTML = !w ? `<p class="empty">The word list could not load.</p>` : `
       <section class="wotd-wrap fade"><div class="wotd" id="wotd" role="button" tabindex="0" aria-label="Open the word of the day">
         <div class="lbl"><span class="lat">Word of the day</span><span class="u">آج کا لفظ</span></div>
-        <p class="w">${esc(aerab(w))}</p>
+        <p class="w">${headHTML(w)}</p>
         ${roman(w) ? `<div class="rom">${esc(roman(w))}</div>` : ""}
         <p class="gl">${esc(gloss(w))}</p>
         ${urMean(w) ? `<div class="urm">${esc(urMean(w).split(/[،۔]/)[0])}</div>` : ""}
@@ -357,8 +370,8 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       const its = items.filter(e => level === "all" || e.level === level || e.kind === "muhawara");
       view.innerHTML = `<section class="fade"><h2 class="sec-h">${title}<span class="lat">· ${its.length.toLocaleString()}</span></h2>
         <div class="rows">${its.slice(0, shown).map(e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || "")}</span>
-          <span class="m">${esc(roman(e))}${roman(e) ? " · " : ""}${esc(e.refs[0].book)}, p. ${e.refs[0].page}${e.kind === "muhawara" ? " · idiom" : ""}${editor && e.status !== "sourced" ? " · needs review" : ""}</span></span>
-          <span class="w">${esc(aerab(e))}</span></button>`).join("") || `<p class="empty">${tab === "c=marks" ? "Tap ★ Save on any word to keep it here." : "Nothing here yet."}</p>`}</div>
+          <span class="m">${esc(roman(e))}${roman(e) ? " · " : ""}<span class="u" style="font-size:14px">${esc(e.refs[0].book)}</span>, p. ${e.refs[0].page}${e.kind === "muhawara" ? " · idiom" : ""}${editor && e.status !== "sourced" ? " · needs review" : ""}</span></span>
+          <span class="w">${headHTML(e, false)}</span></button>`).join("") || `<p class="empty">${tab === "c=marks" ? "Tap ★ Save on any word to keep it here." : "Nothing here yet."}</p>`}</div>
         ${its.length > shown ? `<button class="more" data-more>Show more</button>` : ""}</section>`;
     };
     ctx.onclick = ev => { const t = ev.target.closest("[data-level]"); if (t) { level = t.dataset.level; store.set("rk-level", level); shown = PAGE; draw(); } };
@@ -379,7 +392,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     const enSrc = p.english ? `<a href="${esc(p.platts_url)}" target="_blank" rel="noopener">${esc((p.dict || "Platts").split(/[,(]/)[0].trim())} ↗</a>` : `<a href="${esc(rk.url)}" target="_blank" rel="noopener">Rekhta ↗</a>`;
     view.innerHTML = `<article class="wcard fade">
         <div class="whead">
-          <p class="word">${esc(aerab(e))}</p>
+          <p class="word">${headHTML(e)}</p>
           ${roman(e) ? `<div class="rom">${esc(roman(e))}</div>` : ""}
           <div class="tags">${e.kind === "muhawara" ? `<span class="tag g">Idiom <span class="u">محاورہ</span></span>` : ""}${lang ? `<span class="tag g">${esc(lang)}</span>` : ""}${e.level === "rare" ? `<span class="tag">rare today</span>` : ""}${e.archaic ? `<span class="tag">archaic <span class="u">متروک</span></span>` : ""}${e.nbooks > 1 ? `<span class="tag">in ${e.nbooks} books</span>` : ""}${editor ? (e.status === "sourced" ? `<span class="tag ok">✓ sourced</span>` : `<span class="tag warn">needs review</span>`) : ""}</div>
           <div class="actions">${u.audio ? `<button class="act" data-audio="${esc(u.audio)}">▶ Pronunciation</button>` : ""}
@@ -436,7 +449,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     if (!tpool.length) return;
     const slot = Math.floor(Date.now() / 3e5);                     // five-minute slots
     const e = tpool[slot % tpool.length]; if (e === tword) return; tword = e;
-    const paint = () => { tick.innerHTML = `<span class="tw">${esc(aerab(e))}</span><span class="tm">${esc(roman(e))} · ${esc(gloss(e).slice(0, 38))}</span>`;
+    const paint = () => { tick.innerHTML = `<span class="tw">${headHTML(e, false)}</span><span class="tm">${esc(roman(e))} · ${esc(gloss(e).slice(0, 38))}</span>`;
       tick.hidden = false; tick.classList.remove("out"); if (animate) { tick.classList.add("in"); setTimeout(() => tick.classList.remove("in"), 600); } };
     if (animate && !tick.hidden) { tick.classList.add("out"); setTimeout(paint, 450); } else paint();
   }

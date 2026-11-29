@@ -277,6 +277,9 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   .qotd .qt { padding: 12px 14px; } .qotd .qur { font-size: 19px; line-height: 2.1; } .qotd .qen { font-size: 15px; }
 }
 
+
+/* installed (home-screen) app: iPhone draws a blur under the status bar; start the title below it */
+@media (display-mode: standalone) { .band { padding-top: calc(34px + env(safe-area-inset-top, 0px)); } }
 /* ---------- opening screen: the couplet comes in from a blur, then dissolves into the app ---------- */
 .splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; text-align: center; cursor: pointer;
   padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));

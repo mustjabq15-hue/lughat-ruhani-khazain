@@ -508,13 +508,33 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   // Screenshot reading: UTRNet-Small (Rahman, Ghosh & Arora, ICDAR 2023; CC BY-NC 4.0), run in the browser with onnxruntime-web.
   // Same steps as the original: split into text lines, cut long lines into pieces, mirror, height 32, width up to 400, CTC decode.
   const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
-  let ocrModel = null, ocrChars = null;
+  let ocrModel = null, ocrChars = null, ocrLoading = null, ocrSay = () => {};
+  async function getBytes(url, onPart) {                       // download with progress
+    const r = await fetch(url), n = +r.headers.get("content-length") || 0, rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onPart(value.length, n); }
+    const out = new Uint8Array(got); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
+  }
+  function loadReader(say) {
+    if (say) ocrSay = say;                        // starts as soon as the Passage page opens
+    return ocrLoading = ocrLoading || (async () => {
+      if (!window.ort) await loadScript(ORT + "ort.min.js");
+      ort.env.wasm.wasmPaths = ORT;
+      let got = 0; const tick = d => { got += d; ocrSay(`Getting the Urdu text reader ready (first time only): ${Math.min(99, Math.round(got / 11e6 * 100))}%`); };
+      const [graph, pack, man, chars] = await Promise.all([getBytes("ocr/utrnet_graph.onnx", tick), getBytes("ocr/utrnet_q8.bin", tick),
+        fetch("ocr/utrnet_q8.json").then(r => r.json()), fetch("ocr/utrnet_chars.json").then(r => r.json())]);
+      const w = new Uint8Array(man.total), wf = new Float32Array(w.buffer);   // rebuild the full weights once: int8 x scale per row
+      for (const [off, ln, rows, so, qo] of man.t) {
+        if (!rows) { w.set(pack.subarray(so, so + ln), off); continue; }
+        const s = new Float32Array(pack.buffer, so, rows), q = new Int8Array(pack.buffer, qo, ln / 4), per = ln / 4 / rows, b = off / 4;
+        for (let r = 0; r < rows; r++) for (let i = 0; i < per; i++) wf[b + r * per + i] = q[r * per + i] * s[r];
+      }
+      ocrModel = await ort.InferenceSession.create(graph, { executionProviders: ["wasm"], externalData: [{ path: "weights.bin", data: w }] });
+      ocrChars = chars;
+    })().catch(e => { ocrLoading = null; throw e; });
+  }
   async function readImage(file, say) {
-    say("Reading the image… the first time, the Urdu text reader downloads (about 25 MB).");
-    if (!window.ort) await loadScript(ORT + "ort.min.js");
-    ort.env.wasm.wasmPaths = ORT;
-    if (!ocrModel) [ocrModel, ocrChars] = await Promise.all([ort.InferenceSession.create("ocr/utrnet_small_q8.onnx", { executionProviders: ["wasm"] }),
-      fetch("ocr/utrnet_chars.json").then(r => r.json())]);
+    say("Getting the Urdu text reader ready (first time only)…");
+    await loadReader(say);
     const bmp = await createImageBitmap(file), P = 8;
     const src = document.createElement("canvas"); src.width = bmp.width + 2 * P; src.height = bmp.height + 2 * P;
     const sc = src.getContext("2d", { willReadFrequently: true }); sc.fillStyle = "#fff"; sc.fillRect(0, 0, src.width, src.height); sc.drawImage(bmp, P, P); bmp.close();             // the image itself is never saved or uploaded
@@ -563,6 +583,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
         <span class="src" id="pstat"></span></div></div>
       <div id="pres"></div></section>`;
     const say = m => { document.getElementById("pstat").textContent = m; };
+    if (document.getElementById("pimg")) loadReader().catch(() => {});   // fetch the reader in the background
     const show = (text, fromImage) => {
       const hits = findIn(text, fromImage ? 4 : 2), box = document.getElementById("pres");
       say((hits.length ? `${hits.length} word${hits.length > 1 ? "s" : ""} from the glossary found.` : "No glossary words found in this passage.")

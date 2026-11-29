@@ -160,6 +160,10 @@ h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient
 .gw:hover { color: var(--link); }
 .bwords { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; margin: 18px 0 10px; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--emerald-2); background: var(--emerald); color: var(--gold-2); font: 600 15px var(--ui); cursor: pointer; text-align: left; }
 .bwords .u { font: 20px/1.6 var(--ur); }
+.bwords.top { margin: 4px 0 10px; }
+.wchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; direction: rtl; margin-bottom: 14px; }
+.wchip { font: 19px/1.7 var(--ur); padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.wchip:hover { border-color: var(--gold); color: var(--link); } .wchip.more { font: 600 13px var(--ui); direction: ltr; color: var(--link); padding: 4px 12px; }
 .bkn { display: block; font: 600 13px var(--en); color: var(--ink); white-space: normal; text-align: left; }
 .qotd:empty { display: none; }
 .blist { display: grid; gap: 8px; margin-top: 14px; }
@@ -490,13 +494,13 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       ${x.en ? `<blockquote class="qen"><span class="ql">${esc(x.en_label || "Translation")}${x.en_src ? ` · ${esc(x.en_src)}` : ""}</span>${esc(x.en)}</blockquote>` : ""}
       ${x.ref ? `<div class="qref">Ruhani Khazain, ${esc(x.ref)}</div>` : ""}</figure>`;
   const ulist = a => a.length ? `<ul class="bl">${a.map(t => `<li>${prose(t)}</li>`).join("")}</ul>` : "";
-  function partHTML(b, many) {
+  function partHTML(b, many, top = "") {
     const rk = b.links.find(l => /new\.alislam\.org\/library\/books\/rk-/.test(l[1])), en = b.links.find(l => /new\.alislam\.org\/library\/books\//.test(l[1]) && !/\/rk-/.test(l[1]));
     const more = (arr, n) => arr.length > n ? `${arr.slice(0, n).map(t => `<p>${prose(t)}</p>`).join("")}<details><summary>Read more</summary>${arr.slice(n).map(t => `<p>${prose(t)}</p>`).join("")}</details>` : arr.map(t => `<p>${prose(t)}</p>`).join("");
     return `<article class="bpart">
       <div class="bhero"><div class="bt u">${esc(b.title_ur)}</div><div class="be">${esc(b.title)}${subtitle(b) ? ` <span>· ${esc(subtitle(b))}</span>` : ""}</div>
         <div class="chips">${b.vol ? `<span>Ruhani Khazain, vol. ${b.vol}</span>` : ""}${b.year ? `<span>${esc(b.year)}</span>` : ""}${b.lang ? `<span>${esc(b.lang)}</span>` : ""}</div>
-        <div class="actions">${rk ? `<a class="act primary" href="${esc(rk[1])}" target="_blank" rel="noopener">Read the book on Al Islam ↗</a>` : ""}${en ? `<a class="act" href="${esc(en[1])}" target="_blank" rel="noopener">English translation ↗</a>` : ""}</div></div>
+        ${top}<div class="actions">${rk ? `<a class="act primary" href="${esc(rk[1])}" target="_blank" rel="noopener">Read the book on Al Islam ↗</a>` : ""}${en ? `<a class="act" href="${esc(en[1])}" target="_blank" rel="noopener">English translation ↗</a>` : ""}</div></div>
       ${b.background.length ? `<section class="bsec"><h3>Background</h3>${more(b.background, 1)}</section>` : ""}
       ${b.book.length ? `<section class="bsec"><h3>About the book</h3>${more(b.book, 1)}</section>` : ""}
       ${b.themes.length ? `<section class="bsec"><h3>Key themes</h3>${ulist(b.themes)}</section>` : ""}
@@ -513,8 +517,13 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     const parts = n ? BOOKS.filter(b => b.n === +n) : docFor(name), nm = name || (parts[0] && parts[0].gloss_book);
     const words = nm ? ALL().filter(e => e.refs.some(r => (r.book || e.book) === nm)) : [];
     if (!parts.length && name) return list(`<span class="u">${esc(name)}</span>`, words, "books");
-    view.innerHTML = `<section class="fade book">${parts.map(b => partHTML(b, parts.length > 1)).join("")}
-      ${words.length ? `<button class="bwords" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words and idioms from this book</span><span class="u">مشکل الفاظ</span> →</button>` : `<p class="hint">Words from this book are being added.</p>`}
+    // the dictionary comes first: the book's difficult words sit inside the top card
+    const pick = [...words].sort((a, b) => (a.level === "rare") - (b.level === "rare") || 0).reverse().slice(0, 10);
+    const top = words.length ? `<button class="bwords top" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words from this book</span><span class="u">مشکل الفاظ</span> →</button>
+        <div class="wchips">${pick.map(e => `<button class="wchip" data-go="w=${esc(e.word)}" title="${esc(gloss(e) || "")}">${esc(e.word)}</button>`).join("")}${words.length > pick.length ? `<button class="wchip more" data-go="bw=${esc(nm)}">all ${words.length.toLocaleString()} →</button>` : ""}</div>`
+      : `<p class="hint">Words from this book are being added.</p>`;
+    view.innerHTML = `<section class="fade book">${parts.map((b, i) => partHTML(b, parts.length > 1, i ? "" : top)).join("")}
+      ${words.length ? `<button class="bwords" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words and idioms from this book</span><span class="u">مشکل الفاظ</span> →</button>` : ""}
       <p class="hint">Summaries and quotations follow An Introduction to the Hidden Treasures of Islam and the books on new.alislam.org.</p></section>`;
     window.scrollTo(0, 0);
   }

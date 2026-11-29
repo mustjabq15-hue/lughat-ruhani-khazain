@@ -489,11 +489,11 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     for (const e of ALL()) { if (e.kind === "muhawara") continue;
       for (const f of [e.word, ...(e.forms || [])]) { const k = bare(f).replace(/\s+/g, ""); if (k.length >= 2 && !formIndex.has(k)) formIndex.set(k, e); } }
   }
-  function findIn(text) {
+  function findIn(text, minLen = 2) {
     if (!formIndex) buildIndex();
     const toks = (String(text).match(/[؀-ۿ]+/g) || []).map(t => bare(t));
     const found = new Map();
-    toks.forEach((t, i) => { const e = formIndex.get(t); if (e && !found.has(e.word)) found.set(e.word, { e, at: i }); });
+    toks.forEach((t, i) => { const e = t.length >= minLen && formIndex.get(t); if (e && !found.has(e.word)) found.set(e.word, { e, at: i }); });
     for (const e of ALL()) {                                   // idioms: the words in order, last word any form of the verb
       if (e.kind !== "muhawara") continue;
       const ws = bare(e.word).split(/\s+/), last = ws[ws.length - 1].replace(/نا$/, "");
@@ -516,13 +516,14 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     view.innerHTML = `<section class="fade"><h2 class="sec-h">${L("Find words in a passage", "عبارت کے مشکل الفاظ")}</h2>
       <div class="scan"><textarea id="ptext" class="ur" placeholder="کتاب کی عبارت یہاں چسپاں کریں · Paste a passage from the books"></textarea>
       <div class="scanrow"><button class="act primary" id="pgo" type="button">Find difficult words</button>
-        <!--OCR--><label class="act" for="pimg">Use a screenshot or photo</label><input type="file" id="pimg" accept="image/*" hidden><!--/OCR-->
+        <!--OCR--><label class="act" for="pimg">Use a screenshot or photo (beta)</label><input type="file" id="pimg" accept="image/*" hidden><!--/OCR-->
         <span class="src" id="pstat"></span></div></div>
       <div id="pres"></div></section>`;
     const say = m => { document.getElementById("pstat").textContent = m; };
-    const show = text => {
-      const hits = findIn(text), box = document.getElementById("pres");
-      say(hits.length ? `${hits.length} word${hits.length > 1 ? "s" : ""} from the glossary found.` : "No glossary words found in this passage.");
+    const show = (text, fromImage) => {
+      const hits = findIn(text, fromImage ? 4 : 2), box = document.getElementById("pres");
+      say((hits.length ? `${hits.length} word${hits.length > 1 ? "s" : ""} from the glossary found.` : "No glossary words found in this passage.")
+        + (fromImage ? " Text read from images can contain mistakes: correct it in the box above and tap Find again." : ""));
       box.innerHTML = hits.length ? `<div class="rows" style="margin-top:16px">${hits.map(e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || urMean(e) || "")}</span>
         <span class="m">${esc(roman(e))}${e.kind === "muhawara" ? " · idiom" : ""}</span></span><span class="w">${headHTML(e, false)}</span></button>`).join("")}</div>` : "";
     };
@@ -530,7 +531,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     const img = document.getElementById("pimg");
     if (img) img.onchange = async () => {
       const f = img.files[0]; if (!f) return;
-      try { const text = await readImage(f, say); document.getElementById("ptext").value = text.trim(); show(text); }
+      try { const text = await readImage(f, say); document.getElementById("ptext").value = text.trim(); show(text, true); }
       catch { say("The image could not be read here. Paste the text instead."); }
     };
   }

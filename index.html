@@ -262,6 +262,8 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       s = s.slice(m[0].length);
     }
     s = s.replace(/\s+([,;.])/g, "$1").replace(/^[,;:.\s]+/, "");
+    // a meaning that only says "see another word" (… q.v.) is not shown
+    if (/q\.\s?v\./i.test(s) && s.split(/q\.\s?v\./i)[0].replace(/[^A-Za-z ]/g, "").trim().length < 45) s = "";
     return { text: s ? s[0].toUpperCase() + s.slice(1) : "", pos };
   }
   const gloss = e => {
@@ -388,8 +390,9 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     const shownUr = cleanUr(u.urdu || (rk.urdu || [])[0] || "");
     const extra = (rk.urdu || []).map(cleanUr).filter(m => m && m !== shownUr && overlap(shownUr, m) < .6);
     const lang = langOf(e), sd = e.self_def, sa = !sd && e.self_def_auto ? e.self_def_auto[0] : null;
-    const en = p.english ? cleanEn(p.english) : (rk.english ? cleanEn(rk.english) : null);
-    const enSrc = p.english ? `<a href="${esc(p.platts_url)}" target="_blank" rel="noopener">${esc((p.dict || "Platts").split(/[,(]/)[0].trim())} ↗</a>` : `<a href="${esc(rk.url)}" target="_blank" rel="noopener">Rekhta ↗</a>`;
+    const useRk = !!rk.english;                       // Rekhta is tied to this exact word; Platts' first entry can be another word
+    const en = useRk ? cleanEn(rk.english) : (p.english ? cleanEn(p.english) : null);
+    const enSrc = !useRk && p.english ? `<a href="${esc(p.platts_url)}" target="_blank" rel="noopener">${esc((p.dict || "Platts").split(/[,(]/)[0].trim())} ↗</a>` : `<a href="${esc(rk.url)}" target="_blank" rel="noopener">Rekhta ↗</a>`;
     view.innerHTML = `<article class="wcard fade">
         <div class="whead">
           <p class="word">${headHTML(e)}</p>

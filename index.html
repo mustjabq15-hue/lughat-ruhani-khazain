@@ -154,6 +154,7 @@ h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 14px; }
 .chips span { font: 12px var(--ui); padding: 4px 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); color: var(--muted); }
 .bhero .actions { justify-content: center; }
+.entr { font: 13px var(--ui); color: var(--muted); margin: 10px 0 0; }
 .bsec { margin-top: 26px; } .bsec h3 { font: 600 12px var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
 .bsec p, .bl li { font: 17px/1.65 var(--en); margin: 0 0 10px; } .bl { padding-left: 20px; margin: 0; }
 .bsec details summary { cursor: pointer; color: var(--link); font: 600 14px var(--ui); margin-bottom: 8px; }
@@ -553,7 +554,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       ${x.ref ? `<div class="qref">Ruhani Khazain, ${esc(x.ref)}</div>` : ""}</figure>`;
   const ulist = a => a.length ? `<ul class="bl">${a.map(t => `<li>${prose(t)}</li>`).join("")}</ul>` : "";
   function partHTML(b, many, top = "") {
-    const rk = b.links.find(l => /new\.alislam\.org\/library\/books\/rk-/.test(l[1])), en = b.links.find(l => /new\.alislam\.org\/library\/books\//.test(l[1]) && !/\/rk-/.test(l[1]));
+    const rk = b.read && [0, b.read], en = b.en;   // the Urdu book (at its title page) and its official English translation   // the official English translation (checked), or null
     // everything except the specimen sits closed; tap a heading to open it
     const paras = arr => arr.map(x => `<p>${prose(x)}</p>`).join("");
     const fold = (title, body) => body ? `<details class="bfold"><summary>${title}</summary><div class="bbody">${body}</div></details>` : "";
@@ -562,7 +563,8 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     return `<article class="bpart">
       <div class="bhero"><div class="bt u">${esc(b.title_ur)}</div><div class="be">${esc(b.title)}${subtitle(b) ? ` <span>· ${esc(subtitle(b))}</span>` : ""}</div>
         <div class="chips">${b.vol ? `<span>Ruhani Khazain, vol. ${b.vol}</span>` : ""}${b.year ? `<span>${esc(b.year)}</span>` : ""}${b.lang ? `<span>${esc(b.lang)}</span>` : ""}</div>
-        ${top}<div class="actions">${rk ? `<a class="act primary" href="${esc(rk[1])}" target="_blank" rel="noopener">Read the book on Al Islam ↗</a>` : ""}${en ? `<a class="act" href="${esc(en[1])}" target="_blank" rel="noopener">English translation ↗</a>` : ""}</div></div>
+        ${top}<div class="actions">${rk ? `<a class="act primary" href="${esc(rk[1])}" target="_blank" rel="noopener">Read the book on Al Islam ↗</a>` : ""}${en && en.url ? `<a class="act" href="${esc(en.url)}" target="_blank" rel="noopener" title="${esc(en.title || "")}">English translation ↗</a>` : ""}</div>
+        ${en && !en.url ? `<p class="entr">English translation: <i>${esc(en.title)}</i> (not yet in the online library)</p>` : ""}${!en ? `<p class="entr">No English translation yet</p>` : ""}</div>
       ${fold("Background", paras(b.background))}${fold("About the book", paras(b.book))}${fold("Key themes", ulist(b.themes))}
       ${fold("Key points", ulist(b.points))}${fold("Impact", paras(b.impact))}
       ${shown.length ? `<section class="bsec"><h3>From the book</h3><p class="hint">Tap an underlined word to see its meaning.</p>

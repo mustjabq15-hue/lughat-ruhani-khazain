@@ -160,7 +160,7 @@ h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient
 .gw:hover { color: var(--link); }
 .bwords { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; margin: 18px 0 10px; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--emerald-2); background: var(--emerald); color: var(--gold-2); font: 600 15px var(--ui); cursor: pointer; text-align: left; }
 .bwords .u { font: 20px/1.6 var(--ur); }
-.bwords.top { margin: 4px 0 10px; }
+.bwords.top { margin: 4px 0 14px; }
 .wchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; direction: rtl; margin-bottom: 14px; }
 .wchip { font: 19px/1.7 var(--ur); padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
 .wchip:hover { border-color: var(--gold); color: var(--link); } .wchip.more { font: 600 13px var(--ui); direction: ltr; color: var(--link); padding: 4px 12px; }
@@ -518,9 +518,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     const words = nm ? ALL().filter(e => e.refs.some(r => (r.book || e.book) === nm)) : [];
     if (!parts.length && name) return list(`<span class="u">${esc(name)}</span>`, words, "books");
     // the dictionary comes first: the book's difficult words sit inside the top card
-    const pick = [...words].sort((a, b) => (a.level === "rare") - (b.level === "rare") || 0).reverse().slice(0, 10);
-    const top = words.length ? `<button class="bwords top" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words from this book</span><span class="u">مشکل الفاظ</span> →</button>
-        <div class="wchips">${pick.map(e => `<button class="wchip" data-go="w=${esc(e.word)}" title="${esc(gloss(e) || "")}">${esc(e.word)}</button>`).join("")}${words.length > pick.length ? `<button class="wchip more" data-go="bw=${esc(nm)}">all ${words.length.toLocaleString()} →</button>` : ""}</div>`
+    const top = words.length ? `<button class="bwords top" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words from this book</span><span class="u">مشکل الفاظ</span> →</button>`
       : `<p class="hint">Words from this book are being added.</p>`;
     view.innerHTML = `<section class="fade book">${parts.map((b, i) => partHTML(b, parts.length > 1, i ? "" : top)).join("")}
       ${words.length ? `<button class="bwords" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words and idioms from this book</span><span class="u">مشکل الفاظ</span> →</button>` : ""}

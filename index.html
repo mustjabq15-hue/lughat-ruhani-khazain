@@ -139,7 +139,7 @@ h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient
 .tile .t-ur { font: 22px/1.9 var(--ur); direction: rtl; text-align: right; display: block; }
 .tile .t-en { font: 600 15px var(--ui); display: block; }
 .tile .t-n { font: 13px var(--ui); color: var(--muted); }
-.abc { display: flex; flex-wrap: wrap; gap: 6px; direction: rtl; }
+.abc { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; direction: rtl; max-width: 640px; margin: 0 auto; }
 .abc button { width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); cursor: pointer;
   font: 22px/1 var(--ur); padding-top: 8px; transition: background .15s, transform .15s; }
 .abc button:hover { background: var(--gold-soft); transform: translateY(-2px); }
@@ -354,7 +354,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   const view = document.getElementById("view"), ctx = document.getElementById("ctx"), tabsEl = document.getElementById("tabs"), qInput = document.getElementById("q");
   const UD = "۰۱۲۳۴۵۶۷۸۹", ud = n => String(n).replace(/\d/g, d => UD[d]);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const bare = s => String(s ?? "").replace(/[ً-ٰٟ]/g, "").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[ھة]/g, "ہ");
+  const bare = s => String(s ?? "").replace(/[ً-ٰٟ]/g, "").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[ھةه]/g, "ہ");
   let marks = new Set(store.get("rk-marks", []));
   const LANG = { "عربی":"Arabic","فارسی":"Persian","ہندی":"Hindi","سنسکرت":"Sanskrit","انگریزی":"English","ترکی":"Turkish" };
   const langOf = e => (e.udb && LANG[e.udb.lang]) || (e.platts && e.platts.origin) || (e.rekhta && e.rekhta.origin) || "";

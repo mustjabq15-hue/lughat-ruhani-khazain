@@ -340,7 +340,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
 <main class="wrap" id="view"></main>
 <div class="wrap"><footer>
   <p>This glossary is a study aid. Meanings are given to help with reading; the original text always takes precedence.<br>
-  New words and idioms are being added regularly. · <span class="u" style="font-size:15px">نئے الفاظ اور محاورات مسلسل شامل کیے جا رہے ہیں۔</span></p>
+  New words and idioms are being added regularly.<br><span class="u" style="font-size:15px">نئے الفاظ اور محاورات مسلسل شامل کیے جا رہے ہیں۔</span></p>
   <button type="button" id="aboutbtn">About this glossary</button>
   <div id="about" hidden></div>
 </footer></div>
@@ -430,10 +430,12 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   const go = h => { location.hash = h; };
 
   function setTabs(active) {
-    tabsEl.innerHTML = TABS.map(([h, en, ur]) => `<button class="tab" data-go="${h}" ${h === active ? 'aria-current="page"' : ""}>${en}<span class="u">${ur}</span></button>`).join("");
+    tabsEl.innerHTML = TABS.map(([h, en, ur]) => `<button class="tab" data-go="${h}" ${h === active && (h || location.hash.length <= 1) ? 'aria-current="page"' : ""}>${en}<span class="u">${ur}</span></button>`).join("");
   }
   function setCtx(html) { ctx.innerHTML = html || ""; }
 
+  // Urdu alphabet order, with alif madda first (آ before ا)
+  const ABC = [..."آابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنوہءیے"];
   // ---------- home ----------
   function home() {
     setTabs(""); setCtx("");
@@ -441,7 +443,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     const pool = all.filter(e => showcase(e) && e.refs[0].newlib_status === "verified");
     const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
     const w = pool.length ? pool[day % pool.length] : all[0];
-    const letters = [...new Set(all.map(e => bare(e.word)[0]).filter(c => c && /[ء-ۿ]/.test(c)))].sort((a, b) => a.localeCompare(b, "ur"));
+    const letters = [...new Set(all.map(e => bare(e.word)[0]).filter(c => c && /[ء-ۿ]/.test(c)))].sort((a, b) => ABC.indexOf(a) - ABC.indexOf(b) || a.localeCompare(b, "ur"));
     view.innerHTML = !w ? `<p class="empty">The word list could not load.</p>` : `
       <section class="wotd-wrap fade"><div class="wotd" id="wotd" role="button" tabindex="0" aria-label="Open the word of the day">
         <div class="lbl"><span class="lat">Word of the day</span><span class="u">آج کا لفظ</span></div>

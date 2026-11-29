@@ -6,6 +6,14 @@
 <title>لغاتِ روحانی خزائن</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e4a43">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="روحانی خزائن">
 <meta name="description" content="Difficult words and idioms from the books of the Promised Messiah, with Urdu and English meanings.">
 <style>
 /* Iran Nastaliq has blank shapes for ہ ے ٹ ڈ ڑ ۂ ۓ: title only. All Urdu text: Gulzar (Urdu Nastaliq, OFL licence).
@@ -51,7 +59,7 @@ button { font: inherit; color: inherit; }
 .wrap { max-width: 920px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
 /* ---------- header band ---------- */
-.band { position: relative; color: var(--band-ink); padding-block: 20px 26px;
+.band { position: relative; color: var(--band-ink); padding-block: calc(20px + env(safe-area-inset-top, 0px)) 26px;
   background:
     radial-gradient(circle at 20% 0%, rgba(230,199,122,.18), transparent 45%),
     repeating-conic-gradient(from 45deg at 50% 50%, rgba(255,255,255,.035) 0 25%, transparent 0 50%) 0 0 / 34px 34px,
@@ -250,7 +258,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   .tick .tw { font-size: 20px; } .tab { padding: 4px 11px; font-size: 13px; white-space: nowrap; }
   #tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } #tabs::-webkit-scrollbar { display: none; }
   /* compact phone header and word card, so the quote of the day shows on the first screen */
-  .band { padding-block: 10px 16px; }
+  .band { padding-block: calc(10px + env(safe-area-inset-top, 0px)) 16px; }
   .brand h1 { font-size: 28px; line-height: 1.55; } .brand p { margin-top: -4px; font-size: 11px; }
   .tr { gap: 8px; margin-top: 2px; } .iconbtn { width: 34px; height: 34px; }
   .tick { padding: 2px 10px 3px; border-radius: 10px; } .tick .tw { font-size: 17px; line-height: 1.75; } .tick .tm { font-size: 11px; }
@@ -268,9 +276,49 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   .wotd .gl { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
   .qotd .qt { padding: 12px 14px; } .qotd .qur { font-size: 19px; line-height: 2.1; } .qotd .qen { font-size: 15px; }
 }
+
+/* ---------- opening screen: the couplet comes in from a blur, then dissolves into the app ---------- */
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; text-align: center; cursor: pointer;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
+  background: radial-gradient(circle at 50% 20%, rgba(230,199,122,.22), transparent 60%),
+    repeating-conic-gradient(from 45deg at 50% 50%, rgba(255,255,255,.03) 0 25%, transparent 0 50%) 0 0 / 34px 34px,
+    linear-gradient(160deg, #13645a, #0b3d37);
+  color: var(--band-ink); animation: spOut .9s ease-in 3.6s forwards; }
+.splash .sp { animation: spIn 1.4s ease-out both; max-width: 560px; }
+.splash .t { font: 52px/1.8 "RKTitle", var(--ur); color: #ecd08a; text-shadow: 0 3px 0 rgba(0,0,0,.2); }
+.splash .orn { color: #c39a3e; letter-spacing: .6em; margin: 2px 0 10px; opacity: .8; }
+.splash .v { font: 27px/2.25 var(--ur); direction: rtl; color: #f4ead2; }
+.splash .v span { display: block; }
+.splash .c { font: 15px/2 var(--ur); direction: rtl; color: #e6c77a; opacity: .85; margin-top: 8px; }
+.splash .w .u { letter-spacing: 0; font-size: 16px; text-transform: none; }
+.splash .w { font: 600 12px var(--ui); letter-spacing: .3em; text-transform: uppercase; color: #e6c77a; margin-top: 22px; opacity: .75; }
+@keyframes spIn { from { filter: blur(14px); opacity: 0; transform: scale(1.04); } to { filter: none; opacity: 1; transform: none; } }
+@keyframes spOut { to { filter: blur(12px); opacity: 0; visibility: hidden; } }
+@media (max-width: 640px) { .splash .t { font-size: 40px; } .splash .v { font-size: 24px; } .splash .c { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .splash { animation: spOut .01s linear 2.5s forwards; } }
 </style>
 </head>
 <body>
+<div class="splash" id="splash" role="dialog" aria-label="Welcome">
+  <div class="sp">
+    <div class="t">لغاتِ روحانی خزائن</div>
+    <div class="orn">❖ ❖ ❖</div>
+    <p class="v"><span>وہ خزائن جو ہزاروں سال سے مدفون تھے</span><span>اب مَیں دیتا ہوں اگر کوئی ملے امیدوار</span></p>
+    <div class="c">حضرت مسیح موعود علیہ السلام · براہینِ احمدیہ حصہ پنجم، روحانی خزائن جلد ۲۱، صفحہ ۱۴۷</div>
+    <div class="w">Welcome · <span class="u">خوش آمدید</span></div>
+  </div>
+</div>
+<script>
+  // once per visit, only when the app is opened at its front page; tap to skip
+  (function () {
+    var s = document.getElementById("splash"), seen = false;
+    try { seen = sessionStorage.getItem("rk-splash"); sessionStorage.setItem("rk-splash", "1"); } catch (e) {}
+    if (seen || location.hash.length > 1) { s.remove(); return; }
+    var done = function () { if (s.parentNode) s.remove(); };
+    s.addEventListener("click", function () { s.style.animation = "spOut .5s ease-in forwards"; setTimeout(done, 500); });
+    setTimeout(done, 4600);
+  })();
+</script>
 <header class="band">
   <div class="wrap">
     <div class="top">

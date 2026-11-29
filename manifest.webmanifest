@@ -1,0 +1,17 @@
+{
+  "name": "لغاتِ روحانی خزائن",
+  "short_name": "روحانی خزائن",
+  "description": "Difficult words and idioms from the books of the Promised Messiah, with Urdu and English meanings.",
+  "lang": "ur",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e4a43",
+  "theme_color": "#0e4a43",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -309,11 +309,10 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   </div>
 </div>
 <script>
-  // once per visit, only when the app is opened at its front page; tap to skip
+  // plays every time the app is opened (not for shared links to a word or book); tap to skip
   (function () {
-    var s = document.getElementById("splash"), seen = false;
-    try { seen = sessionStorage.getItem("rk-splash"); sessionStorage.setItem("rk-splash", "1"); } catch (e) {}
-    if (seen || location.hash.length > 1) { s.remove(); return; }
+    var s = document.getElementById("splash");
+    if (location.hash.length > 1) { s.remove(); return; }
     var done = function () { if (s.parentNode) s.remove(); };
     s.addEventListener("click", function () { s.style.animation = "spOut .5s ease-in forwards"; setTimeout(done, 500); });
     setTimeout(done, 4600);

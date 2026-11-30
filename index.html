@@ -1271,7 +1271,9 @@ onmessage = async ev => { const m = ev.data;
   function route() {
     view.onclick = null; ctx.onclick = null;
     const h = decodeURIComponent(location.hash.slice(1)), i = h.indexOf("="), k = i < 0 ? h : h.slice(0, i), v = i < 0 ? "" : h.slice(i + 1);
-    if (k === "w" && byWord.has(v)) return wordView(byWord.get(v));
+    if (k === "w" && byWord.has(v)) { const e = byWord.get(v);   // hidden = checked and found to be the wrong word: not shown to the public
+      if (e.status === "hidden" && !editor) { setTabs(""); setCtx(`<button class="tab" data-back>← Back</button>`); view.innerHTML = `<p class="empty">This word has been taken out of the glossary after checking.</p>`; return; }
+      return wordView(e); }
     if (k === "q") { qInput.value = v; return search(v); }
     if (k === "books") return books();
     if (k === "scan") return scanView();

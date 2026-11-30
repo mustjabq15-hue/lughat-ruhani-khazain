@@ -110,7 +110,8 @@ button { font: inherit; color: inherit; }
 
 main { padding-block: 24px 30px; }
 section + section { margin-top: 28px; }
-h2.sec-h { font: 600 13px var(--ui); color: var(--muted); margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+h2.sec-h { font: 600 13px var(--ui); color: var(--muted); margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+h2.sec-h .u { white-space: nowrap; }
 h2.sec-h .lat { letter-spacing: .12em; text-transform: uppercase; }
 h2.sec-h .u { font-size: 18px; }
 h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
@@ -237,6 +238,8 @@ h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient
 .cite { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
 .cite .ur { font-size: 17px; color: var(--muted); line-height: 2; }
 .ok-mark { color: var(--ok); font: 13px var(--ui); }
+.beta { display: inline-block; vertical-align: middle; font: 700 10px/1 var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 99px; padding: 3px 7px; margin: 0 6px; }
+.tab .beta { font-size: 9px; padding: 2px 5px; margin: 0 0 0 2px; color: inherit; border-color: currentColor; opacity: .8; }
 .note { font: 13px var(--ui); color: var(--muted); text-align: center; margin-top: 8px; }
 .flags { list-style: none; padding: 0; margin: 0; display: flex; gap: 6px; flex-wrap: wrap; }
 .flags li { font: 12px var(--ui); padding: 3px 10px; border-radius: 99px; background: var(--rose-soft); color: var(--rose); }
@@ -399,7 +402,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   const ALL = () => editor ? RAW : RAW.filter(hasMeaning);   // the public sees only entries with a meaning
 
   const CATS = [
-    { k: "his", ur: "حضرت مسیح موعودؑ کی تشریح", en: "His explanations", accent: "#b98e33", f: e => e.self_def || e.self_def_auto },
+    { k: "his", ur: "حضرت مسیح موعودؑ کی تشریح", en: "His explanations", beta: true, accent: "#b98e33", f: e => e.self_def || e.self_def_auto },
     { k: "muhawara", ur: "محاورات", en: "Idioms (muhawaras)", accent: "#13645a", f: e => e.kind === "muhawara" },
     { k: "Arabic", ur: "عربی الفاظ", en: "Arabic words", accent: "#8a5a2b", f: e => langOf(e) === "Arabic" },
     { k: "Persian", ur: "فارسی الفاظ", en: "Persian words", accent: "#6a4c93", f: e => langOf(e) === "Persian" },
@@ -408,7 +411,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     { k: "marks", ur: "محفوظ الفاظ", en: "Saved", accent: "#b4473d", f: e => marks.has(e.word), hidden: true },
     { k: "review", ur: "نظرِ ثانی", en: "Needs review", accent: "#b4473d", f: e => e.status !== "sourced", editorOnly: true },
   ];
-  const TABS = [["", "Home", "سرورق"], ["c=muhawara", "Idioms", "محاورات"], ["c=his", "His explanations", "تشریحات"], ["books", "Books", "کتب"], ["c=marks", "Saved", "محفوظ"]];
+  const TABS = [["", "Home", "سرورق"], ["c=muhawara", "Idioms", "محاورات"], ["c=his", "His explanations", "تشریحات", true], ["books", "Books", "کتب"], ["c=marks", "Saved", "محفوظ"]];
   const byWord = new Map(RAW.map(e => [e.word, e]));
   const L = (en, ur) => `<span class="lat">${en}</span>${ur ? `<span class="u">${ur}</span>` : ""}`;
 
@@ -431,7 +434,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   const go = h => { location.hash = h; };
 
   function setTabs(active) {
-    tabsEl.innerHTML = TABS.map(([h, en, ur]) => `<button class="tab" data-go="${h}" ${h === active && (h || location.hash.length <= 1) ? 'aria-current="page"' : ""}>${en}<span class="u">${ur}</span></button>`).join("");
+    tabsEl.innerHTML = TABS.map(([h, en, ur, beta]) => `<button class="tab" data-go="${h}" ${h === active && (h || location.hash.length <= 1) ? 'aria-current="page"' : ""}>${en}<span class="u">${ur}</span>${beta ? '<span class="beta">Beta</span>' : ""}</button>`).join("");
   }
   function setCtx(html) { ctx.innerHTML = html || ""; }
 
@@ -456,7 +459,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       </div></section>
       <section class="fade qotd" id="qotd"></section>
       <section class="fade"><h2 class="sec-h">${L("Explore", "")}</h2><div class="tiles">
-        ${CATS.filter(c => !c.hidden && (!c.editorOnly || editor)).map(c => `<button class="tile" style="--accent:${c.accent}" data-go="c=${c.k}"><span class="t-ur">${c.ur}</span><span class="t-en">${c.en}</span><span class="t-n">${all.filter(c.f).length.toLocaleString()} entries</span></button>`).join("")}
+        ${CATS.filter(c => !c.hidden && (!c.editorOnly || editor)).map(c => `<button class="tile" style="--accent:${c.accent}" data-go="c=${c.k}"><span class="t-ur">${c.ur}</span><span class="t-en">${c.en}${c.beta ? ' <span class="beta">Beta</span>' : ""}</span><span class="t-n">${all.filter(c.f).length.toLocaleString()} entries</span></button>`).join("")}
       </div></section>
       <section class="fade"><h2 class="sec-h">${L("Browse by letter", "حروفِ تہجی")}</h2>
         <div class="abc">${letters.map(l => `<button data-go="l=${esc(l)}" aria-label="Words starting with ${esc(l)}">${esc(l)}</button>`).join("")}</div></section>`;
@@ -609,7 +612,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       const its = items.filter(e => level === "all" || e.level === level || e.kind === "muhawara");
       view.innerHTML = `<section class="fade"><h2 class="sec-h">${title}<span class="lat">· ${its.length.toLocaleString()}</span></h2>
         <div class="rows">${its.slice(0, shown).map(e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || "")}</span>
-          <span class="m">${esc(roman(e))}${roman(e) ? " · " : ""}<span class="u" style="font-size:14px">${esc(e.refs[0].book)}</span>, p. ${e.refs[0].page}${e.kind === "muhawara" ? " · idiom" : ""}${editor && e.status !== "sourced" ? " · needs review" : ""}</span></span>
+          <span class="m">${tab === "c=his" && !e.self_def ? "<span class='beta' style='margin:0 6px 0 0'>Beta</span>" : ""}${esc(roman(e))}${roman(e) ? " · " : ""}<span class="u" style="font-size:14px">${esc(e.refs[0].book)}</span>, p. ${e.refs[0].page}${e.kind === "muhawara" ? " · idiom" : ""}${editor && e.status !== "sourced" ? " · needs review" : ""}</span></span>
           <span class="w">${headHTML(e, false)}</span></button>`).join("") || `<p class="empty">${tab === "c=marks" ? "Tap ★ Save on any word to keep it here." : "Nothing here yet."}</p>`}</div>
         ${its.length > shown ? `<button class="more" data-more>Show more</button>` : ""}</section>`;
     };
@@ -638,13 +641,13 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
           <div class="actions">${u.audio ? `<button class="act" data-audio="${esc(u.audio)}">▶ Pronunciation</button>` : ""}
             <button class="act ${marks.has(e.word) ? "on" : ""}" data-mark>★ ${marks.has(e.word) ? "Saved" : "Save"}</button>
             <button class="act" data-copy>Copy</button></div>
-          ${!editor && e.status !== "sourced" ? `<p class="note">This entry is still being checked.</p>` : ""}
+          ${!editor && e.status !== "sourced" ? `<p class="note"><span class="beta">Beta</span> This entry is still being checked.</p>` : ""}
         </div>
         <div class="wbody">
           ${u.ghalat_ul_aam_flag ? `<div class="blk"><p class="ur" style="margin:0;color:var(--rose)">غلط العام — اس لفظ کا رائج تلفظ یا استعمال اصل سے بدل کر عام ہو چکا ہے اور درست مانا جاتا ہے۔</p></div>` : ""}
           ${sd ? `<div class="his"><h4>حضرت مسیح موعود علیہ السلام کی بیان فرمودہ تشریح</h4><p class="quote ur">«${highlight(sd.quote, e.word, e.forms)}»</p>
             <div class="src"><a href="${esc(sd.alislam)}" target="_blank" rel="noopener">${esc(e.book)}, p. ${sd.page} ↗</a></div></div>` : ""}
-          ${sa && editor ? `<div class="his auto"><h4>ممکنہ تشریح — تصدیق باقی ہے</h4><p class="quote ur">«${highlight(sa.quote, e.word, e.forms)}»</p>
+          ${sa ? `<div class="his auto"><h4>ممکنہ تشریح — تصدیق باقی ہے <span class="beta">Beta</span></h4><p class="note" style="text-align:right;margin:0 0 4px">This passage may be his own explanation of the word. It is being confirmed.</p><p class="quote ur">«${highlight(sa.quote, e.word, e.forms)}»</p>
             <div class="src">${esc(sa.book)}, p. ${sa.page} · ${refLink(sa)}</div></div>` : ""}
           ${shownUr ? `<div class="blk"><h3>${L("Urdu meaning", "اردو معنی")}</h3><p class="mean-ur ur">${esc(shownUr)}</p>
             <div class="src">${u.urdu ? `<a href="${esc(u.udb_url)}" target="_blank" rel="noopener">Urdu Lughat ↗</a>` : `<a href="${esc(rk.url)}" target="_blank" rel="noopener">Rekhta ↗</a>`}</div></div>` : ""}

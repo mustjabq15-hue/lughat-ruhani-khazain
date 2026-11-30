@@ -240,6 +240,9 @@ h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient
 .ok-mark { color: var(--ok); font: 13px var(--ui); }
 .beta { display: inline-block; vertical-align: middle; font: 700 10px/1 var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 99px; padding: 3px 7px; margin: 0 6px; }
 .tab .beta { font-size: 9px; padding: 2px 5px; margin: 0 0 0 2px; color: inherit; border-color: currentColor; opacity: .8; }
+.grp { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 14px 2px 2px; padding-bottom: 4px; border-bottom: 1px dashed var(--line); font: 600 12px var(--ui); color: var(--muted); }
+.grp .u { font-size: 20px; color: var(--gold); font-weight: 400; }
+.sortrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 12px; } .sortrow > span { font: 12px var(--ui); color: var(--muted); margin-right: 2px; }
 .note { font: 13px var(--ui); color: var(--muted); text-align: center; margin-top: 8px; }
 .flags { list-style: none; padding: 0; margin: 0; display: flex; gap: 6px; flex-wrap: wrap; }
 .flags li { font: 12px var(--ui); padding: 3px 10px; border-radius: 99px; background: var(--rose-soft); color: var(--rose); }
@@ -603,21 +606,46 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   // ---------- lists ----------
   const PAGE = 60;
   function list(title, items, tab) {
-    let shown = PAGE, level = store.get("rk-level", "all");
+    let shown = PAGE, level = store.get("rk-level", "all"), order = store.get("rk-saved-order", "recent");
+    const saved = tab === "c=marks";
     setTabs(tab || "");
     const ctrl = () => setCtx(`<button class="tab" data-back>← Back</button>
       ${[["all", "All words"], ["rare", "Rare today"], ["uncommon", "Uncommon"]].map(([k, l]) => `<button class="tab" data-level="${k}" aria-pressed="${k === level}">${l}</button>`).join("")}`);
+    // saved words: in the order they were saved, or grouped by book (in Ruhani Khazain order), or alphabetical
+    const sorted = its => {
+      if (!saved) return its;
+      const at = new Map([...marks].map((w, i) => [w, i]));
+      const r = e => e.refs[0], abc = (a, b) => ABC.indexOf(bare(a.word)[0]) - ABC.indexOf(bare(b.word)[0]) || bare(a.word).localeCompare(bare(b.word), "ur");
+      const s = [...its];
+      if (order === "recent") s.sort((a, b) => at.get(b.word) - at.get(a.word));
+      if (order === "oldest") s.sort((a, b) => at.get(a.word) - at.get(b.word));
+      if (order === "book") s.sort((a, b) => ((r(a).vol || a.vol) - (r(b).vol || b.vol)) || (r(a).page - r(b).page));   // pages run on through a volume, so this is book order
+      if (order === "abc") s.sort(abc);
+      return s;
+    };
+    const row = e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || "")}</span>
+          <span class="m">${tab === "c=his" && !e.self_def ? "<span class='beta' style='margin:0 6px 0 0'>Beta</span>" : ""}${esc(roman(e))}${roman(e) ? " · " : ""}<span class="u" style="font-size:14px">${esc(e.refs[0].book)}</span>, p. ${e.refs[0].page}${e.kind === "muhawara" ? " · idiom" : ""}${editor && e.status !== "sourced" ? " · needs review" : ""}</span></span>
+          <span class="w">${headHTML(e, false)}</span></button>`;
     const draw = () => {
       ctrl();
-      const its = items.filter(e => level === "all" || e.level === level || e.kind === "muhawara");
-      view.innerHTML = `<section class="fade"><h2 class="sec-h">${title}<span class="lat">· ${its.length.toLocaleString()}</span></h2>
-        <div class="rows">${its.slice(0, shown).map(e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || "")}</span>
-          <span class="m">${tab === "c=his" && !e.self_def ? "<span class='beta' style='margin:0 6px 0 0'>Beta</span>" : ""}${esc(roman(e))}${roman(e) ? " · " : ""}<span class="u" style="font-size:14px">${esc(e.refs[0].book)}</span>, p. ${e.refs[0].page}${e.kind === "muhawara" ? " · idiom" : ""}${editor && e.status !== "sourced" ? " · needs review" : ""}</span></span>
-          <span class="w">${headHTML(e, false)}</span></button>`).join("") || `<p class="empty">${tab === "c=marks" ? "Tap ★ Save on any word to keep it here." : "Nothing here yet."}</p>`}</div>
+      const its = sorted(items.filter(e => level === "all" || e.level === level || e.kind === "muhawara"));
+      let last = null;
+      const rows = its.slice(0, shown).map(e => {
+        const bk = (e.refs[0].book || e.book), head = saved && order === "book" && bk !== last ? `<h3 class="grp"><span class="u">${esc(bk)}</span><span>vol. ${e.refs[0].vol || e.vol}</span></h3>` : "";
+        last = bk; return head + row(e);
+      }).join("");
+      const sortRow = saved && its.length > 1 ? `<div class="sortrow"><span>Sort</span>${[["recent", "Recently saved"], ["oldest", "First saved"], ["book", "By book"], ["abc", "ا ب پ"]].map(([k, l]) => `<button class="act ${k === order ? "on" : ""}" data-order="${k}">${l}</button>`).join("")}</div>` : "";
+      view.innerHTML = `<section class="fade"><h2 class="sec-h">${title}<span class="lat">· ${its.length.toLocaleString()}</span></h2>${sortRow}
+        <div class="rows">${rows || `<p class="empty">${saved ? "Tap ★ Save on any word to keep it here." : "Nothing here yet."}</p>`}</div>
         ${its.length > shown ? `<button class="more" data-more>Show more</button>` : ""}</section>`;
     };
-    ctx.onclick = ev => { const t = ev.target.closest("[data-level]"); if (t) { level = t.dataset.level; store.set("rk-level", level); shown = PAGE; draw(); } };
-    view.onclick = ev => { if (ev.target.closest("[data-more]")) { shown += PAGE; draw(); } };
+    ctx.onclick = ev => {
+      const t = ev.target.closest("[data-level]"); if (t) { level = t.dataset.level; store.set("rk-level", level); shown = PAGE; draw(); }
+    };
+    view.onclick = ev => {
+      if (ev.target.closest("[data-more]")) { shown += PAGE; draw(); }
+      const o = ev.target.closest("[data-order]"); if (o) { order = o.dataset.order; store.set("rk-saved-order", order); shown = PAGE; draw(); }
+    };
     draw();
   }
 

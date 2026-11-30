@@ -371,7 +371,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     return `<span class="nast">${esc(shown)}</span>${withVowels && a !== p0 ? `<span class="vow">${esc(a)}</span>` : ""}`;
   }
   // pronunciation chosen by 18_pron_fix.py ("" = no reliable Roman spelling, so none is shown)
-  const roman = e => String(e.roman !== undefined ? e.roman : ((e.rekhta && e.rekhta.roman) || (e.platts && e.platts.translit) || "")).replace(/\s*\d+$/, "");   // drop dictionary homograph numbers ("nahr 2")
+  const roman = e => String(e.roman != null ? e.roman : ((e.rekhta && e.rekhta.roman) || (e.platts && e.platts.translit) || "")).replace(/\s*\d+$/, "");   // drop dictionary homograph numbers ("nahr 2")
   // English dictionary text: move grammar codes and bracketed etymology out of the meaning
   const POS = { "s.m.": "noun, masculine", "s.f.": "noun, feminine", "adj.": "adjective", "adv.": "adverb", "v.t.": "verb", "v.n.": "verb", "v.a.": "verb", "part.": "participle", "n.": "noun", "m.": "masculine", "f.": "feminine" };
   function cleanEn(t) {

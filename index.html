@@ -466,7 +466,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   };
   const cleanUr = t => String(t || "").replace(/^[\s(]*(?:[۰-۹0-9]+|[ivx]+)[\s).۔:-]+/i, "").replace(/\s+(?=[۔،.])/g, "").trim();
   const urMean = e => e._ur !== undefined ? e._ur : (e._ur = cleanUr((e.udb && e.udb.urdu) || ((e.rekhta && e.rekhta.urdu) || [])[0] || ""));
-  const hasMeaning = e => !!(gloss(e) || urMean(e));
+  const hasMeaning = e => e.status !== "hidden" && !!(gloss(e) || urMean(e));   // hidden = checked and found to be the wrong word
   const showcase = e => { const g = gloss(e); return e.status === "sourced" && e.kind !== "muhawara" && g.length >= 6 && !/q\.v\.|^see |^=|ditto/i.test(g) && !!urMean(e); };
   let pubCache = null;
   const ALL = () => editor ? RAW : (pubCache || (pubCache = RAW.filter(hasMeaning)));   // the public sees only entries with a meaning
@@ -739,12 +739,14 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
             ${learned(e.word) ? `<span class="act on">✓ Learned</span>` : learning(e.word) ? `<button class="act" data-go="p=flash|learning">Still learning</button>` : ""}
             <button class="act ${marks.has(e.word) ? "on" : ""}" data-mark>★ ${marks.has(e.word) ? "Saved" : "Save"}</button>
             <button class="act" data-copy>Copy</button></div>
+          ${e.same_as ? `<p class="note">The word <span class="u">${esc(e.same_as)}</span> with the Arabic article <span class="u">ال</span> (“the”). <button class="s-link" data-go="w=${esc(e.same_as)}">See <span class="u">${esc(e.same_as)}</span> →</button></p>` : ""}
+          ${editor && e.review ? `<p class="note">Reviewed: ${esc(e.review.meaning)}${e.review.note ? " · " + esc(e.review.note) : ""}</p>` : ""}
           ${!editor && e.status !== "sourced" ? `<p class="note"><span class="beta">Beta</span> This entry is still being checked.</p>` : ""}
         </div>
         <div class="wbody">
           ${u.ghalat_ul_aam_flag ? `<div class="blk"><p class="ur" style="margin:0;color:var(--rose)">غلط العام — اس لفظ کا رائج تلفظ یا استعمال اصل سے بدل کر عام ہو چکا ہے اور درست مانا جاتا ہے۔</p></div>` : ""}
           ${sd ? `<div class="his"><h4>حضرت مسیح موعود علیہ السلام کی بیان فرمودہ تشریح</h4><p class="quote ur">«${highlight(sd.quote, e.word, e.forms)}»</p>
-            <div class="src"><a href="${esc(sd.alislam)}" target="_blank" rel="noopener">${esc(e.book)}, p. ${sd.page} ↗</a></div></div>` : ""}
+            <div class="src"><a href="${esc(sd.alislam)}" target="_blank" rel="noopener">${esc(sd.book || e.book)}, p. ${sd.page} ↗</a></div></div>` : ""}
           ${sa ? `<div class="his auto"><h4>ممکنہ تشریح — تصدیق باقی ہے <span class="beta">Beta</span></h4><p class="note" style="text-align:right;margin:0 0 4px">This passage may be his own explanation of the word. It is being confirmed.</p><p class="quote ur">«${highlight(sa.quote, e.word, e.forms)}»</p>
             <div class="src">${esc(sa.book)}, p. ${sa.page} · ${refLink(sa)}</div></div>` : ""}
           ${shownUr ? `<div class="blk"><h3>${L("Urdu meaning", "اردو معنی")}</h3><p class="mean-ur ur">${esc(shownUr)}</p>

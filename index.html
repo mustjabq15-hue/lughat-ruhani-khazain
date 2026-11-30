@@ -243,6 +243,7 @@ h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient
 .grp { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 14px 2px 2px; padding-bottom: 4px; border-bottom: 1px dashed var(--line); font: 600 12px var(--ui); color: var(--muted); }
 .grp .u { font-size: 20px; color: var(--gold); font-weight: 400; }
 .sortrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 12px; } .sortrow > span { font: 12px var(--ui); color: var(--muted); margin-right: 2px; }
+.formnote { margin: 10px auto 0; max-width: 46ch; font: 15px/1.5 var(--ui); background: var(--gold-soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; } .formnote b { color: var(--gold); margin-right: 4px; } .formnote .src { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .note { font: 13px var(--ui); color: var(--muted); text-align: center; margin-top: 8px; }
 .flags { list-style: none; padding: 0; margin: 0; display: flex; gap: 6px; flex-wrap: wrap; }
 .flags li { font: 12px var(--ui); padding: 3px 10px; border-radius: 99px; background: var(--rose-soft); color: var(--rose); }
@@ -462,7 +463,8 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   const gloss = e => {                                           // remembered per entry: cleaning the dictionary text is slow
     if (e._gl !== undefined) return e._gl;
     const t = (e.phillott && e.phillott.en) || (e.rekhta && e.rekhta.english) || (e.platts && e.platts.english) || "";
-    return (e._gl = cleanEn(t).text.split(/[;:]/)[0].trim());
+    const g = cleanEn(t).text.split(/[;:]/)[0].trim();
+    return (e._gl = g && !e.kind_note ? g : (e.form_note ? e.form_note.replace(/^[A-Za-z' ]+: /, "") : g));   // a form or name: the note says what it is
   };
   const cleanUr = t => String(t || "").replace(/^[\s(]*(?:[۰-۹0-9]+|[ivx]+)[\s).۔:-]+/i, "").replace(/\s+(?=[۔،.])/g, "").trim();
   const urMean = e => e._ur !== undefined ? e._ur : (e._ur = cleanUr((e.udb && e.udb.urdu) || ((e.rekhta && e.rekhta.urdu) || [])[0] || ""));
@@ -739,7 +741,8 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
             ${learned(e.word) ? `<span class="act on">✓ Learned</span>` : learning(e.word) ? `<button class="act" data-go="p=flash|learning">Still learning</button>` : ""}
             <button class="act ${marks.has(e.word) ? "on" : ""}" data-mark>★ ${marks.has(e.word) ? "Saved" : "Save"}</button>
             <button class="act" data-copy>Copy</button></div>
-          ${e.same_as ? `<p class="note">The word <span class="u">${esc(e.same_as)}</span> with the Arabic article <span class="u">ال</span> (“the”). <button class="s-link" data-go="w=${esc(e.same_as)}">See <span class="u">${esc(e.same_as)}</span> →</button></p>` : ""}
+          ${e.form_note ? `<div class="formnote"><b>${e.kind_note ? "Name or term" : "In this passage"}</b> ${esc(e.form_note)}${e.form_of && byWord.has(e.form_of) && e.form_of !== e.word ? ` <button class="s-link" data-go="w=${esc(e.form_of)}">See <span class="u">${esc(e.form_of)}</span> →</button>` : ""}${e.form_of && !e.kind_note && (e.rekhta || e.platts) ? `<div class="src">Meaning below is for <span class="u">${esc(e.form_of)}</span>.</div>` : ""}</div>` : ""}
+          ${e.same_as && !e.form_note ? `<p class="note">The word <span class="u">${esc(e.same_as)}</span> with the Arabic article <span class="u">ال</span> (“the”). <button class="s-link" data-go="w=${esc(e.same_as)}">See <span class="u">${esc(e.same_as)}</span> →</button></p>` : ""}
           ${editor && e.review ? `<p class="note">Reviewed: ${esc(e.review.meaning)}${e.review.note ? " · " + esc(e.review.note) : ""}</p>` : ""}
           ${!editor && e.status !== "sourced" ? `<p class="note"><span class="beta">Beta</span> This entry is still being checked.</p>` : ""}
         </div>

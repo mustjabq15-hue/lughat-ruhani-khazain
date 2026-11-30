@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لغاتِ روحانی خزائن</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e4a43">
+<link rel="icon" href="icons/icon-32.png?v=4" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/icon-180.png?v=4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="روحانی خزائن">
+<meta name="description" content="Difficult words and idioms from the books of the Promised Messiah, with Urdu and English meanings.">
+<style>
+/* Iran Nastaliq has blank shapes for ہ ے ٹ ڈ ڑ ۂ ۓ: title only. All Urdu text: Gulzar (Urdu Nastaliq, OFL licence).
+   Never put letter-spacing on Urdu: it breaks the joined letters. */
+@font-face { font-family: "RKTitle"; src: local("IranNastaliq"), local("Iran Nastaliq"), url("fonts/IranNastaliq.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "RKUrdu"; src: url("fonts/Gulzar-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "RKArabic"; src: local("noorehuda"), local("Noorehuda"); font-display: swap; }   /* the font file is not published: its licence reserves all rights */
+/* Arabic (Quran, hadith, Arabic prose and verse) is set in Noorehuda; Urdu and Persian stay in Nastaliq. */
+.ar { font-family: "RKArabic", "Amiri", "Traditional Arabic", serif; font-size: 1.12em; line-height: 2; }
+
+/* Layout: emerald manuscript band (title, ticker, search, tabs, page controls) above a gold edge; ivory page below. */
+:root {
+  --page: #f8f4ea; --card: #fffdf7; --ink: #1d2422; --muted: #6b726c; --line: #e5ddc8;
+  --emerald: #0e4a43; --emerald-2: #13645a; --gold: #b98e33; --gold-2: #e6c77a; --gold-soft: #f6ecd1;
+  --rose: #b4473d; --rose-soft: #f8e5e0; --ok: #2c7a5b; --ok-soft: #e1f1e8; --link: #13645a;
+  --band-ink: #f4ead2;
+  --ur: "RKUrdu", "Gulzar", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", serif;
+  --en: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --ui: -apple-system, "Segoe UI", system-ui, sans-serif;
+  --shadow: 0 1px 2px rgba(20,30,25,.06), 0 10px 30px rgba(20,40,30,.08);
+  --lift: 0 18px 45px rgba(14,74,67,.18);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #0d1514; --card: #15201e; --ink: #ece6d6; --muted: #a3a99f; --line: #26332f;
+  --gold: #d8b35e; --gold-2: #f0d38c; --gold-soft: #2b2617; --rose: #e08074; --rose-soft: #3a211d; --ok: #7fcaa6; --ok-soft: #183128; --link: #f0d38c;
+  --shadow: none; --lift: 0 18px 45px rgba(0,0,0,.45); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #0d1514; --card: #15201e; --ink: #ece6d6; --muted: #a3a99f; --line: #26332f;
+  --gold: #d8b35e; --gold-2: #f0d38c; --gold-soft: #2b2617; --rose: #e08074; --rose-soft: #3a211d; --ok: #7fcaa6; --ok-soft: #183128; --link: #f0d38c;
+  --shadow: none; --lift: 0 18px 45px rgba(0,0,0,.45); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 var(--en); }
+a { color: var(--link); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ur { font-family: var(--ur); direction: rtl; text-align: right; line-height: 2.5; overflow-wrap: anywhere; }
+.u { font-family: var(--ur); letter-spacing: 0; text-transform: none; font-weight: normal; }
+/* headwords: Iran Nastaliq (no harakat) when the word has none of the letters it cannot draw; vowelled form below in Gulzar */
+.nast { font-family: "RKTitle", var(--ur); display: block; line-height: 1.9; }
+.vow { font-family: var(--ur); color: var(--gold); display: block; font-size: .36em; line-height: 1.9; margin-top: -.1em; }
+.wrap { max-width: 920px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---------- header band ---------- */
+.band { position: relative; color: var(--band-ink); padding-block: calc(20px + env(safe-area-inset-top, 0px)) 26px;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(230,199,122,.18), transparent 45%),
+    repeating-conic-gradient(from 45deg at 50% 50%, rgba(255,255,255,.035) 0 25%, transparent 0 50%) 0 0 / 34px 34px,
+    linear-gradient(160deg, #13645a, #0e4a43); }
+.band::after { content: ""; position: absolute; inset: auto 0 0; height: 6px; background: repeating-linear-gradient(90deg, #c39a3e 0 18px, transparent 18px 24px); opacity: .7; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.brand { text-decoration: none; color: inherit; min-width: 0; }
+.brand h1 { margin: 0; font: 46px/1.8 "RKTitle", var(--ur); color: #e6c77a; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.brand p { margin: -6px 0 0; font: 13px var(--ui); opacity: .82; }
+.tr { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.iconbtn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08);
+  color: var(--band-ink); cursor: pointer; display: grid; place-items: center; font-size: 16px; transition: background .2s; }
+.iconbtn:hover { background: rgba(255,255,255,.18); }
+
+/* word ticker: flips to a new word every five minutes */
+.ticker { perspective: 500px; max-width: min(320px, 52vw); }
+.tick { display: block; text-align: right; border: 1px solid rgba(230,199,122,.55); border-radius: 12px; padding: 4px 12px 6px;
+  background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); color: var(--band-ink); cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.18); transform-origin: 50% 50%; backface-visibility: hidden; }
+.tick .tw { font: 24px/1.9 var(--ur); color: #f0d38c; display: block; direction: rtl; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tick .tm { font: 12px/1.3 var(--ui); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .9; }
+.tick.out { animation: flipOut .45s ease-in forwards; }
+.tick.in { animation: flipIn .55s ease-out; }
+@keyframes flipOut { to { transform: rotateX(90deg); opacity: 0; } }
+@keyframes flipIn { from { transform: rotateX(-90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.searchbox { margin-top: 14px; display: flex; align-items: center; gap: 10px; background: var(--card); color: var(--ink);
+  border-radius: 16px; padding: 6px 12px 6px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18); border: 1px solid #c39a3e; }
+.searchbox input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: 18px var(--ur), var(--ui); padding: 10px 0; }
+.scanbtn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--gold-soft); color: var(--ink);
+  border-radius: 12px; padding: 6px 10px; cursor: pointer; font: 13px var(--ui); white-space: nowrap; }
+.scanbtn:hover { border-color: var(--gold); }
+.scan textarea { width: 100%; min-height: 140px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink);
+  padding: 10px 14px; font-size: 20px; resize: vertical; }
+.scanrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.scanrow .act { font-size: 14px; padding: 8px 16px; }
+.pbar { height: 8px; border-radius: 99px; background: var(--gold-soft); overflow: hidden; margin-top: 12px; box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
+.pbar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--emerald-2), var(--gold)); transition: width .25s ease; }
+.act.primary { background: #0e4a43; color: #e6c77a; border-color: #0e4a43; }
+.navrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.tab { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: var(--band-ink); border-radius: 99px;
+  padding: 5px 14px; cursor: pointer; font: 14px var(--ui); display: inline-flex; gap: 6px; align-items: center; }
+.tab:hover { background: rgba(255,255,255,.16); }
+.tab[aria-current="page"], .tab[aria-pressed="true"] { background: #e6c77a; color: #0e4a43; border-color: #e6c77a; }
+.tab .u { font-size: 16px; line-height: 1.6; }
+#ctx:empty { display: none; }
+#ctx { border-top: 1px solid rgba(255,255,255,.14); padding-top: 10px; }
+
+main { padding-block: 24px 30px; }
+section + section { margin-top: 28px; }
+h2.sec-h { font: 600 13px var(--ui); color: var(--muted); margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+h2.sec-h .u { white-space: nowrap; }
+h2.sec-h .lat { letter-spacing: .12em; text-transform: uppercase; }
+h2.sec-h .u { font-size: 18px; }
+h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+
+/* ---------- word of the day ---------- */
+.wotd-wrap { perspective: 1200px; }
+.wotd { position: relative; border-radius: 24px; padding: 22px 28px; background: linear-gradient(145deg, var(--card), var(--gold-soft));
+  border: 1px solid var(--gold); box-shadow: var(--lift); transform-style: preserve-3d; transition: transform .25s ease; cursor: pointer; overflow: hidden; }
+.wotd::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 20%), rgba(230,199,122,.28), transparent 40%); pointer-events: none; }
+.wotd .lbl { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; color: var(--gold); }
+.wotd .lbl .lat { font: 600 12px var(--ui); letter-spacing: .14em; text-transform: uppercase; }
+.wotd .lbl .u { font-size: 20px; line-height: 1.6; }
+.wotd .w { font: 78px/1.7 var(--ur); direction: rtl; text-align: center; margin: 2px 0 0; transform: translateZ(40px); }
+.wotd .rom { text-align: center; font-style: italic; color: var(--muted); margin-top: -10px; }
+.wotd .gl { text-align: center; font-size: 22px; margin: 10px auto 0; max-width: 40ch; }
+.wotd .urm { text-align: center; direction: rtl; font: 22px/2.1 var(--ur); color: var(--link); margin-top: 4px; }
+.wotd .q { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font: 18px/2.2 var(--ur); direction: rtl; text-align: right; color: var(--muted); }
+.wotd .go { display: inline-block; margin-top: 8px; font: 600 14px var(--ui); color: var(--link); }
+
+/* ---------- tiles, letters, volumes ---------- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.tile { text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 18px; padding: 14px 16px 14px 20px; cursor: pointer;
+  box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s, border-color .18s; position: relative; overflow: hidden; }
+.tile::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--accent, var(--gold)); }
+.tile:hover { transform: translateY(-3px); box-shadow: var(--lift); border-color: var(--gold); }
+.tile .t-ur { font: 22px/1.9 var(--ur); direction: rtl; text-align: right; display: block; }
+.tile .t-en { font: 600 15px var(--ui); display: block; }
+.tile .t-n { font: 13px var(--ui); color: var(--muted); }
+.abc { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; direction: rtl; max-width: 640px; margin: 0 auto; }
+.abc button { width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); cursor: pointer;
+  font: 22px/1 var(--ur); padding-top: 8px; transition: background .15s, transform .15s; }
+.abc button:hover { background: var(--gold-soft); transform: translateY(-2px); }
+.vols { display: flex; flex-wrap: wrap; gap: 6px; }
+.vol { min-width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font: 600 15px var(--ui); }
+.vol[aria-pressed="true"] { background: #0e4a43; color: #e6c77a; border-color: #0e4a43; }
+.book { max-width: 760px; margin: 0 auto; }
+.bpart + .bpart { margin-top: 34px; padding-top: 22px; border-top: 2px dashed var(--gold-2); }
+.bhero { text-align: center; padding: 22px 18px 18px; border-radius: 24px; background: linear-gradient(145deg, var(--card), var(--gold-soft)); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.bhero .bt { font: 44px/1.9 var(--ur); direction: rtl; color: var(--ink); }
+.bhero .be { font: 600 19px var(--en); margin-top: -4px; } .bhero .be span { font-weight: 400; color: var(--muted); font-style: italic; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 14px; }
+.chips span { font: 12px var(--ui); padding: 4px 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+.bhero .actions { justify-content: center; }
+.entr { font: 13px var(--ui); color: var(--muted); margin: 10px 0 0; }
+.bsec { margin-top: 26px; } .bsec h3 { font: 600 12px var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+.bsec p, .bl li { font: 17px/1.65 var(--en); margin: 0 0 10px; } .bl { padding-left: 20px; margin: 0; }
+.bsec details summary { cursor: pointer; color: var(--link); font: 600 14px var(--ui); margin-bottom: 8px; }
+.pc { font: 12px var(--ui); color: var(--muted); }
+.hint, .bsec p.hint { font: 13px var(--ui); color: var(--muted); margin: 0 0 12px; }
+.qt { margin: 0 0 16px; padding: 14px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); border-inline-start: 4px solid var(--gold); }
+.qt figcaption { font: 600 13px var(--ui); color: var(--gold); margin-bottom: 4px; }
+.qur { margin: 0; font: 22px/2.3 var(--ur); text-align: right; }
+.qen { margin: 8px 0 0; font: 16px/1.6 var(--en); color: var(--ink); } .qen .ql { display: block; font: 11px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.qref { font: 12px var(--ui); color: var(--muted); margin-top: 8px; }
+.gw { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted var(--gold); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.gw:hover { color: var(--link); }
+.bwords { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; margin: 18px 0 10px; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--emerald-2); background: var(--emerald); color: var(--gold-2); font: 600 15px var(--ui); cursor: pointer; text-align: left; }
+.bwords .u { font: 20px/1.6 var(--ur); }
+.bfold { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.bfold > summary { list-style: none; cursor: pointer; padding: 12px 16px; font: 600 12px var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+.bfold > summary::-webkit-details-marker { display: none; }
+.bfold > summary::after { content: "›"; margin-left: auto; font: 22px/1 var(--ui); color: var(--muted); transition: transform .2s; }
+.bfold[open] > summary::after { transform: rotate(90deg); }
+.bfold > summary span { font: 12px var(--ui); letter-spacing: 0; color: var(--muted); background: var(--gold-soft); border-radius: 99px; padding: 1px 8px; }
+.bfold .bbody { padding: 0 16px 6px; }
+.bsec .bfold { margin-top: 4px; } .bsec .bfold[open] { padding: 0 10px 4px; }
+.bwords.top { margin: 4px 0 14px; }
+.wchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; direction: rtl; margin-bottom: 14px; }
+.wchip { font: 19px/1.7 var(--ur); padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.wchip:hover { border-color: var(--gold); color: var(--link); } .wchip.more { font: 600 13px var(--ui); direction: ltr; color: var(--link); padding: 4px 12px; }
+.bkn { display: block; font: 600 13px var(--en); color: var(--ink); white-space: normal; text-align: left; }
+.qotd:empty { display: none; }
+.blist { display: grid; gap: 8px; margin-top: 14px; }
+.bk { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); background: var(--card);
+  border-radius: 14px; padding: 6px 16px; cursor: pointer; transition: border-color .15s, transform .15s; }
+.bk:hover { border-color: var(--gold); transform: translateX(-3px); }
+.bk .nm { font: 22px/1.9 var(--ur); direction: rtl; }
+.bk .n { font: 13px var(--ui); color: var(--muted); white-space: nowrap; }
+
+/* ---------- lists ---------- */
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 8px 16px; cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s; text-align: left; }
+.row:hover { border-color: var(--gold); transform: translateX(-3px); box-shadow: var(--shadow); }
+.row .g { min-width: 0; }
+.row .e { font-size: 15px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .m { font: 12px var(--ui); color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .w { font: 30px/1.8 var(--ur); direction: rtl; }
+.more { display: block; margin: 16px auto 0; border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 8px 18px; cursor: pointer; font: 14px var(--ui); }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; font: 15px var(--ui); }
+
+/* ---------- word view ---------- */
+.wcard { background: var(--card); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--lift); overflow: hidden; }
+.whead { padding: 22px 28px 18px; background: linear-gradient(160deg, var(--gold-soft), var(--card)); border-bottom: 1px solid var(--line); }
+.whead .word { font: 84px/1.7 var(--ur); direction: rtl; text-align: center; margin: 0; }
+.whead .rom { text-align: center; font-style: italic; color: var(--muted); font-size: 19px; margin-top: -8px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+.tag { font: 12px var(--ui); padding: 3px 10px; border-radius: 99px; background: var(--page); border: 1px solid var(--line); color: var(--muted); }
+.tag.g { background: var(--gold-soft); color: var(--gold); border-color: transparent; }
+.tag.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.tag.warn { background: var(--rose-soft); color: var(--rose); border-color: transparent; }
+.tag .u { font-size: 14px; }
+.actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+.act { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 7px 14px; cursor: pointer; font: 13px var(--ui); text-decoration: none; color: var(--ink); }
+.act.on { color: var(--gold); border-color: var(--gold); }
+.wbody { padding: 4px 28px 22px; }
+.blk { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.blk:last-child { border-bottom: 0; }
+.blk h3 { font: 600 12px var(--ui); color: var(--muted); margin: 0 0 4px; display: flex; gap: 8px; align-items: baseline; }
+.blk h3 .lat { letter-spacing: .12em; text-transform: uppercase; }
+.blk h3 .u { font-size: 16px; }
+.mean-ur { font-size: 23px; margin: 0; }
+.mean-en { font-size: 18px; margin: 0; }
+.pos { font: italic 14px var(--en); color: var(--muted); }
+.src { font: 13px var(--ui); color: var(--muted); margin-top: 4px; }
+.his { margin: 16px 0 4px; padding: 14px 18px; border-radius: 16px; background: var(--gold-soft); border-right: 5px solid var(--gold); }
+.his h4 { margin: 0; font: 21px/2 var(--ur); color: var(--gold); direction: rtl; }
+.his.auto { background: var(--page); border-right-color: var(--line); }
+.his.auto h4 { color: var(--muted); }
+.quote { font-size: 21px; margin: 2px 0 0; }
+.quote b.hl { font-weight: 800; color: var(--ink); -webkit-text-stroke: .35px currentColor; text-decoration: underline 2px var(--gold); text-underline-offset: .55em; }
+.ref { padding: 10px 0; border-top: 1px dashed var(--line); }
+.ref:first-of-type { border-top: 0; }
+.cite { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.cite .ur { font-size: 17px; color: var(--muted); line-height: 2; }
+.ok-mark { color: var(--ok); font: 13px var(--ui); }
+.beta { display: inline-block; vertical-align: middle; font: 700 10px/1 var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 99px; padding: 3px 7px; margin: 0 6px; }
+.tab .beta { font-size: 9px; padding: 2px 5px; margin: 0 0 0 2px; color: inherit; border-color: currentColor; opacity: .8; }
+.note { font: 13px var(--ui); color: var(--muted); text-align: center; margin-top: 8px; }
+.flags { list-style: none; padding: 0; margin: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.flags li { font: 12px var(--ui); padding: 3px 10px; border-radius: 99px; background: var(--rose-soft); color: var(--rose); }
+
+/* ---------- footer / about ---------- */
+footer { color: var(--muted); font: 13px/1.7 var(--ui); text-align: center; padding-block: 10px 40px; }
+footer button { border: 0; background: none; color: var(--link); text-decoration: underline; text-decoration-color: var(--gold); cursor: pointer; font: inherit; }
+.about { max-width: 560px; margin: 10px auto 0; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.about dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+.about dd { margin: 0; text-align: right; color: var(--ink); }
+
+.fade { animation: fade .3s ease both; }
+@keyframes fade { from { opacity: .001; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .wotd { transform: none !important; } }
+@media (max-width: 640px) {
+  .brand h1 { font-size: 34px; } .brand p { font-size: 12px; }
+  .top { flex-wrap: wrap; } .brand { flex: 1 1 100%; } .tr { width: 100%; flex-direction: row; align-items: center; }
+  .ticker { flex: 1; max-width: none; min-width: 0; } .tr .iconbtn { flex: none; }
+  .wotd .w, .whead .word { font-size: 60px; } .wbody, .whead { padding-left: 18px; padding-right: 18px; }
+  .tick .tw { font-size: 20px; } .tab { padding: 4px 11px; font-size: 13px; white-space: nowrap; }
+  #tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } #tabs::-webkit-scrollbar { display: none; }
+  /* compact phone header and word card, so the quote of the day shows on the first screen */
+  .band { padding-block: calc(10px + env(safe-area-inset-top, 0px)) 16px; }
+  .brand h1 { font-size: 28px; line-height: 1.55; } .brand p { margin-top: -4px; font-size: 11px; }
+  .tr { gap: 8px; margin-top: 2px; } .iconbtn { width: 34px; height: 34px; }
+  .tick { padding: 2px 10px 3px; border-radius: 10px; } .tick .tw { font-size: 17px; line-height: 1.75; } .tick .tm { font-size: 11px; }
+  .searchbox { margin-top: 10px; border-radius: 14px; padding: 2px 8px 2px 12px; } .searchbox input { font-size: 16px; padding: 7px 0; }
+  .scanbtn { padding: 4px 8px; font-size: 12px; }
+  .navrow { margin-top: 8px; gap: 6px; }
+  .wotd { padding: 14px 18px 12px; border-radius: 20px; }
+  .wotd .lbl .u { font-size: 17px; } .wotd .w { font-size: 46px; line-height: 1.6; }
+  .wotd .rom { margin-top: -6px; font-size: 14px; } .wotd .gl { font-size: 17px; margin-top: 4px; }
+  .wotd .urm { font-size: 18px; line-height: 1.9; margin-top: 0; }
+  .wotd .q { font-size: 15px; line-height: 2; margin-top: 8px; padding-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .wotd .go { margin-top: 4px; font-size: 13px; }
+  main { padding-block: 14px 24px; } section + section { margin-top: 18px; }
+  .tick { display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; } .tick .tw { flex: none; } .tick .tm { flex: 1; min-width: 0; text-align: left; }
+  .wotd .gl { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+  .qotd .qt { padding: 12px 14px; } .qotd .qur { font-size: 19px; line-height: 2.1; } .qotd .qen { font-size: 15px; }
+}
+
+
+/* installed (home-screen) app: iPhone draws a blur under the status bar; start the title below it */
+@media (display-mode: standalone) { .band { padding-top: calc(34px + env(safe-area-inset-top, 0px)); } }
+/* ---------- opening screen: the couplet comes in from a blur, then dissolves into the app ---------- */
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; text-align: center; cursor: pointer;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
+  background: radial-gradient(circle at 50% 20%, rgba(230,199,122,.22), transparent 60%),
+    repeating-conic-gradient(from 45deg at 50% 50%, rgba(255,255,255,.03) 0 25%, transparent 0 50%) 0 0 / 34px 34px,
+    linear-gradient(160deg, #13645a, #0b3d37);
+  color: var(--band-ink); animation: spOut .9s ease-in 3.6s forwards; }
+.splash .sp { animation: spIn 1.4s ease-out both; max-width: 560px; }
+.splash .t { font: 52px/1.8 "RKTitle", var(--ur); color: #ecd08a; text-shadow: 0 3px 0 rgba(0,0,0,.2); }
+.splash .orn { color: #c39a3e; letter-spacing: .6em; margin: 2px 0 10px; opacity: .8; }
+.splash .v { font: 27px/2.25 var(--ur); direction: rtl; color: #f4ead2; }
+.splash .v span { display: block; }
+.splash .c { font: 15px/2 var(--ur); direction: rtl; color: #e6c77a; opacity: .85; margin-top: 8px; }
+.splash .w .u { letter-spacing: 0; font-size: 16px; text-transform: none; }
+.splash .w { font: 600 12px var(--ui); letter-spacing: .3em; text-transform: uppercase; color: #e6c77a; margin-top: 22px; opacity: .75; }
+@keyframes spIn { from { filter: blur(14px); opacity: 0; transform: scale(1.04); } to { filter: none; opacity: 1; transform: none; } }
+@keyframes spOut { to { filter: blur(12px); opacity: 0; visibility: hidden; } }
+@media (max-width: 640px) { .splash .t { font-size: 40px; } .splash .v { font-size: 24px; } .splash .c { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .splash { animation: spOut .01s linear 2.5s forwards; } }
+</style>
+</head>
+<body>
+<div class="splash" id="splash" role="dialog" aria-label="Welcome">
+  <div class="sp">
+    <div class="t">لغاتِ روحانی خزائن</div>
+    <div class="orn">❖ ❖ ❖</div>
+    <p class="v"><span>وہ خزائن جو ہزاروں سال سے مدفون تھے</span><span>اب مَیں دیتا ہوں اگر کوئی ملے امیدوار</span></p>
+    <div class="w">Welcome · <span class="u">خوش آمدید</span></div>
+  </div>
+</div>
+<script>
+  // plays every time the app is opened (not for shared links to a word or book); tap to skip
+  (function () {
+    var s = document.getElementById("splash");
+    if (location.hash.length > 1) { s.remove(); return; }
+    var done = function () { if (s.parentNode) s.remove(); };
+    s.addEventListener("click", function () { s.style.animation = "spOut .5s ease-in forwards"; setTimeout(done, 500); });
+    setTimeout(done, 4600);
+  })();
+</script>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#"><h1>لغاتِ روحانی خزائن</h1><p>Words and idioms from the books of the Promised Messiah<sup>as</sup></p></a>
+      <div class="tr">
+        <div class="ticker"><button class="tick" id="tick" type="button" aria-label="Open this word" hidden></button></div>
+        <button id="theme" class="iconbtn" type="button" aria-label="Switch light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </div>
+    <label class="searchbox"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="تلاش · Search a word" autocomplete="off">
+      <button type="button" class="scanbtn" data-go="scan" title="Find words in a passage or screenshot" aria-label="Find words in a passage or screenshot">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 9h10M7 12h10M7 15h6"/></svg><span>Passage</span></button></label>
+    <nav class="navrow" id="tabs" aria-label="Sections"></nav>
+    <div class="navrow" id="ctx"></div>
+  </div>
+</header>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer>
+  <p>This glossary is a study aid. Meanings are given to help with reading; the original text always takes precedence.<br>
+  New words and idioms are being added regularly.<br><span class="u" style="font-size:15px">نئے الفاظ اور محاورات مسلسل شامل کیے جا رہے ہیں۔</span></p>
+  <button type="button" id="aboutbtn">About this glossary</button>
+  <div id="about" hidden></div>
+</footer></div>
+<script src="data.js"></script>
+<script>
+(() => {
+  const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+                  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+  let editor = store.get("rk-editor", false);
+  const RAW = (window.RK_DATA || []).filter(e => e.refs && e.refs.length);
+  const view = document.getElementById("view"), ctx = document.getElementById("ctx"), tabsEl = document.getElementById("tabs"), qInput = document.getElementById("q");
+  const UD = "۰۱۲۳۴۵۶۷۸۹", ud = n => String(n).replace(/\d/g, d => UD[d]);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const bare = s => String(s ?? "").replace(/[ً-ٰٟ]/g, "").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[ھةه]/g, "ہ");
+  let marks = new Set(store.get("rk-marks", []));
+  const LANG = { "عربی":"Arabic","فارسی":"Persian","ہندی":"Hindi","سنسکرت":"Sanskrit","انگریزی":"English","ترکی":"Turkish" };
+  const langOf = e => (e.udb && LANG[e.udb.lang]) || (e.platts && e.platts.origin) || (e.rekhta && e.rekhta.origin) || "";
+  const aerab = e => (e.udb && e.udb.aerab) || (e.rekhta && e.rekhta.aerab) || e.word;
+  // Display only: the stored text never changes. Iran Nastaliq draws ہ ے ٹ ڈ ڑ ۂ ۓ as blanks and gives
+  // ں ھ and a middle ہ Persian shapes, so those words stay in Gulzar.
+  const NOIR = /[ےۓٹڈڑںھ]|ہ(?=[\u0621-\u06FF])/;
+  const plain = t => String(t || "").replace(/[\u064B-\u065F\u0670]/g, "");
+  function headHTML(e, withVowels = true) {
+    const a = aerab(e), p0 = plain(a);
+    if (NOIR.test(p0)) return `<span class="ur-h">${esc(a)}</span>`;
+    const shown = p0.replace(/ہ/g, "ه").replace(/ۂ/g, "ۀ");
+    return `<span class="nast">${esc(shown)}</span>${withVowels && a !== p0 ? `<span class="vow">${esc(a)}</span>` : ""}`;
+  }
+  // pronunciation chosen by 18_pron_fix.py ("" = no reliable Roman spelling, so none is shown)
+  const roman = e => String(e.roman != null ? e.roman : ((e.rekhta && e.rekhta.roman) || (e.platts && e.platts.translit) || "")).replace(/\s*\d+$/, "");   // drop dictionary homograph numbers ("nahr 2")
+  // English dictionary text: move grammar codes and bracketed etymology out of the meaning
+  const POS = { "s.m.": "noun, masculine", "s.f.": "noun, feminine", "adj.": "adjective", "adv.": "adverb", "v.t.": "verb", "v.n.": "verb", "v.a.": "verb", "part.": "participle", "n.": "noun", "m.": "masculine", "f.": "feminine" };
+  function cleanEn(t) {
+    let s = String(t || "").replace(/[؀-ۿऀ-ॿ]+/g, " ").replace(/\s+/g, " ").trim();
+    let pos = "";
+    for (let i = 0; i < 6; i++) {
+      const m = s.match(/^\s*(\([^)]*\)|\[[^\]]*\]|[A-Z]\b\.?|(?:s\.|v\.|part\.|adj\.|adv\.|inf\.|n\.|m\.|f\.|pl\.|lit\.|met\.|q\.v\.)[a-z.]*|=|,|;|&c\.?)\s*/);
+      if (!m) break;
+      const k = m[1].toLowerCase(); if (!pos && POS[k]) pos = POS[k];
+      s = s.slice(m[0].length);
+    }
+    s = s.replace(/\s+([,;.])/g, "$1").replace(/^[,;:.\s]+/, "");
+    // a meaning that only says "see another word" (… q.v.) is not shown
+    if (/q\.\s?v\./i.test(s) && s.split(/q\.\s?v\./i)[0].replace(/[^A-Za-z ]/g, "").trim().length < 45) s = "";
+    return { text: s ? s[0].toUpperCase() + s.slice(1) : "", pos };
+  }
+  const gloss = e => {
+    const t = (e.phillott && e.phillott.en) || (e.rekhta && e.rekhta.english) || (e.platts && e.platts.english) || "";
+    return cleanEn(t).text.split(/[;:]/)[0].trim();
+  };
+  const cleanUr = t => String(t || "").replace(/^[\s(]*(?:[۰-۹0-9]+|[ivx]+)[\s).۔:-]+/i, "").replace(/\s+(?=[۔،.])/g, "").trim();
+  const urMean = e => cleanUr((e.udb && e.udb.urdu) || ((e.rekhta && e.rekhta.urdu) || [])[0] || "");
+  const hasMeaning = e => !!(gloss(e) || urMean(e));
+  const showcase = e => { const g = gloss(e); return e.status === "sourced" && e.kind !== "muhawara" && g.length >= 6 && !/q\.v\.|^see |^=|ditto/i.test(g) && !!urMean(e); };
+  const ALL = () => editor ? RAW : RAW.filter(hasMeaning);   // the public sees only entries with a meaning
+
+  const CATS = [
+    { k: "his", ur: "حضرت مسیح موعودؑ کی تشریح", en: "His explanations", beta: true, accent: "#b98e33", f: e => e.self_def || e.self_def_auto },
+    { k: "muhawara", ur: "محاورات", en: "Idioms (muhawaras)", accent: "#13645a", f: e => e.kind === "muhawara" },
+    { k: "Arabic", ur: "عربی الفاظ", en: "Arabic words", accent: "#8a5a2b", f: e => langOf(e) === "Arabic" },
+    { k: "Persian", ur: "فارسی الفاظ", en: "Persian words", accent: "#6a4c93", f: e => langOf(e) === "Persian" },
+    { k: "rare", ur: "نادر الفاظ", en: "Rare today", accent: "#2f6f8f", f: e => e.level === "rare" && e.kind !== "muhawara" },
+    { k: "era", ur: "متروک و قدیم", en: "Archaic & period words", accent: "#9b6b1d", f: e => e.archaic || e.category === "era" },
+    { k: "marks", ur: "محفوظ الفاظ", en: "Saved", accent: "#b4473d", f: e => marks.has(e.word), hidden: true },
+    { k: "review", ur: "نظرِ ثانی", en: "Needs review", accent: "#b4473d", f: e => e.status !== "sourced", editorOnly: true },
+  ];
+  const TABS = [["", "Home", "سرورق"], ["c=muhawara", "Idioms", "محاورات"], ["c=his", "His explanations", "تشریحات", true], ["books", "Books", "کتب"], ["c=marks", "Saved", "محفوظ"]];
+  const byWord = new Map(RAW.map(e => [e.word, e]));
+  const L = (en, ur) => `<span class="lat">${en}</span>${ur ? `<span class="u">${ur}</span>` : ""}`;
+
+  function highlight(quote, word, forms) {
+    const q = esc(quote), D = "[\\u064B-\\u065F\\u0670]*";
+    const keys = [...new Set([word, ...(forms || [])].map(w => bare(w)).filter(Boolean))].sort((a, b) => b.length - a.length);
+    if (!keys.length) return q;
+    const alt = keys.map(k => [...k].map(ch => (ch === "ہ" ? "[ہھہة]" : ch === "ی" ? "[یيى]" : ch === "ک" ? "[کك]" : ch === " " ? "\\s+" : ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + D).join("")).join("|");
+    return q.replace(new RegExp(`(^|[^\\u0600-\\u06FF])(${alt})(?=[^\\u0600-\\u06FF]|$)`, "g"), (m, pre, w) => `${pre}<b class="hl">${w}</b>`);
+  }
+  const refLink = r => r.newlib
+    ? `<a href="${esc(r.newlib)}" target="_blank" rel="noopener">Read on Al Islam ↗</a>${editor && r.newlib_status === "verified" ? ' <span class="ok-mark">✓ page checked</span>' : ""}`
+    : r.alislam ? `<a href="${esc(r.alislam)}" target="_blank" rel="noopener">Read on Al Islam ↗</a>`
+    : `<a href="https://new.alislam.org/library/search?key=${encodeURIComponent(snippet(r))}" target="_blank" rel="noopener">Find on Al Islam ↗</a>`;
+  // a few words around the highlighted word, for a library search
+  function snippet(r) { const ws = String(r.quote || "").replace(/[^\u0600-\u06FF\s]/g, " ").split(/\s+/).filter(Boolean);
+    const want = new Set([r.as_written, ...(r.forms || [])].filter(Boolean).map(bare));
+    let i = ws.findIndex(w => want.has(bare(w))); if (i < 0) i = Math.floor(ws.length / 2);
+    return ws.slice(Math.max(0, i - 3), i + 4).join(" "); }
+  const go = h => { location.hash = h; };
+
+  function setTabs(active) {
+    tabsEl.innerHTML = TABS.map(([h, en, ur, beta]) => `<button class="tab" data-go="${h}" ${h === active && (h || location.hash.length <= 1) ? 'aria-current="page"' : ""}>${en}<span class="u">${ur}</span>${beta ? '<span class="beta">Beta</span>' : ""}</button>`).join("");
+  }
+  function setCtx(html) { ctx.innerHTML = html || ""; }
+
+  // Urdu alphabet order, with alif madda first (آ before ا)
+  const ABC = [..."آابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنوہءیے"];
+  // ---------- home ----------
+  function home() {
+    setTabs(""); setCtx("");
+    const all = ALL();
+    const pool = all.filter(e => showcase(e) && e.refs[0].newlib_status === "verified");
+    const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+    const w = pool.length ? pool[day % pool.length] : all[0];
+    const letters = [...new Set(all.map(e => bare(e.word)[0]).filter(c => c && /[ء-ۿ]/.test(c)))].sort((a, b) => ABC.indexOf(a) - ABC.indexOf(b) || a.localeCompare(b, "ur"));
+    view.innerHTML = !w ? `<p class="empty">The word list could not load.</p>` : `
+      <section class="wotd-wrap fade"><div class="wotd" id="wotd" role="button" tabindex="0" aria-label="Open the word of the day">
+        <div class="lbl"><span class="lat">Word of the day</span><span class="u">آج کا لفظ</span></div>
+        <p class="w">${headHTML(w)}</p>
+        ${roman(w) ? `<div class="rom">${esc(roman(w))}</div>` : ""}
+        <p class="gl">${esc(gloss(w))}</p>
+        ${urMean(w) ? `<div class="urm">${esc(urMean(w).split(/[،۔]/)[0])}</div>` : ""}
+        <span class="go">Open the word →</span>
+      </div></section>
+      <section class="fade qotd" id="qotd"></section>
+      <section class="fade"><h2 class="sec-h">${L("Explore", "")}</h2><div class="tiles">
+        ${CATS.filter(c => !c.hidden && (!c.editorOnly || editor)).map(c => `<button class="tile" style="--accent:${c.accent}" data-go="c=${c.k}"><span class="t-ur">${c.ur}</span><span class="t-en">${c.en}${c.beta ? ' <span class="beta">Beta</span>' : ""}</span><span class="t-n">${all.filter(c.f).length.toLocaleString()} entries</span></button>`).join("")}
+      </div></section>
+      <section class="fade"><h2 class="sec-h">${L("Browse by letter", "حروفِ تہجی")}</h2>
+        <div class="abc">${letters.map(l => `<button data-go="l=${esc(l)}" aria-label="Words starting with ${esc(l)}">${esc(l)}</button>`).join("")}</div></section>`;
+    const qd = document.getElementById("qotd"); if (qd) quoteOfDay(qd);
+    const card = document.getElementById("wotd"); if (!card) return;
+    card.onclick = () => go("#w=" + encodeURIComponent(w.word));
+    card.onkeydown = ev => { if (ev.key === "Enter") card.onclick(); };
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      card.onmousemove = ev => { const r = card.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        card.style.transform = `rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 8}deg)`; card.style.setProperty("--mx", x * 100 + "%"); card.style.setProperty("--my", y * 100 + "%"); };
+      card.onmouseleave = () => { card.style.transform = ""; };
+    }
+  }
+
+  // ---------- books: pick a volume, then a book ----------
+  function books(vol) {
+    setTabs("books"); setCtx("");
+    const all = ALL();
+    const by = all.reduce((m, e) => { for (const bk of new Set(e.refs.map(r => (r.vol || e.vol) + "|" + (r.book || e.book)))) { const [vl, nm] = [+bk.split("|")[0], bk.slice(bk.indexOf("|") + 1)];
+      const v = m.get(bk) || { vol: vl, book: nm, n: 0 }; v.n++; m.set(bk, v); } return m; }, new Map());
+    const list = [...by.values()].sort((a, b) => a.vol - b.vol);
+    const vols = [...new Set(list.map(b => b.vol))];
+    vol = vol || store.get("rk-vol", vols[0]); if (!vols.includes(vol)) vol = vols[0];
+    view.innerHTML = `<section class="fade"><h2 class="sec-h">${L("Ruhani Khazain volume", "روحانی خزائن جلد")}</h2>
+      <div class="vols">${vols.map(v => `<button class="vol" data-vol="${v}" aria-pressed="${v === vol}">${v}</button>`).join("")}</div>
+      <div class="blist">${list.filter(b => b.vol === vol).map(b => { const d = docFor(b.book)[0];
+        return `<button class="bk" data-go="b=${esc(b.book)}"><span class="n">${d ? `<span class="bkn">${esc(d.title)}</span>` : ""}${b.n.toLocaleString()} word${b.n > 1 ? "s" : ""}</span><span class="nm">${esc(b.book)}</span></button>`; }).join("")}
+        ${(BOOKS || []).filter(d => d.vol === vol && !d.gloss_book).map(d => `<button class="bk" data-go="k=${d.n}"><span class="n"><span class="bkn">${esc(d.title)}</span>words coming</span><span class="nm">${esc(d.title_ur)}</span></button>`).join("")}</div></section>`;
+    if (!BOOKS) loadBooks().then(() => { if (location.hash.startsWith("#books") || !location.hash) books(vol); });
+    view.onclick = ev => { const t = ev.target.closest("[data-vol]"); if (t) { store.set("rk-vol", +t.dataset.vol); books(+t.dataset.vol); } };
+  }
+
+  // ---------- Arabic in passages gets the Noorehuda font ----------
+  // A word is Arabic when it has Arabic-only letters (ة ي ك ى ه إ أ ؤ ٱ) or full vowel marks and no Urdu-only letters.
+  // Runs of two or more Arabic words, at least one clearly Arabic (Arabic letter, tanwin, sukun or al-), (or a whole passage with no Urdu words) are wrapped in <span class="ar">.
+  const UR_ONLY = /[ٹڈڑںےۓھہۂگچپژ]/, AR_MARK = /[ةيكىهإأؤٱ]/, HARAKAT = /[\u064B-\u0652]/g;
+  function arRanges(text) {
+    const ws = [...text.matchAll(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+/g)].map(m => {
+      const w = m[0], strong = AR_MARK.test(w) || /[\u064B-\u064D\u0652]/.test(w) || /^ا[\u064E\u0670]?ل/.test(w);
+      const cls = UR_ONLY.test(w) ? "U" : strong || (w.match(HARAKAT) || []).length >= 2 ? "A" : "N";
+      return { s: m.index, e: m.index + w.length, cls, strong };
+    });
+    if (!ws.some(w => w.cls === "U")) return ws.some(w => w.cls === "A") ? [[ws[0].s, ws[ws.length - 1].e]] : [];
+    const out = []; let run = null;
+    const close = () => { if (run && run.n >= 2 && run.st) out.push([run.s, run.e]); run = null; };   // needs one clearly Arabic word
+    for (const w of ws) {
+      if (w.cls === "U") close();
+      else if (w.cls === "A") { if (!run) run = { s: w.s, e: w.e, n: 0, st: 0 }; run.e = w.e; run.n++; run.st += w.strong; }
+    }
+    close(); return out;
+  }
+  function arabize(el) {
+    if (el.dataset.ar) return; el.dataset.ar = 1;
+    const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, text = "";
+    while ((n = walk.nextNode())) { nodes.push([n, text.length]); text += n.nodeValue; }
+    const rs = arRanges(text); if (!rs.length) return;
+    for (const [node, off] of nodes) {
+      const v = node.nodeValue, end = off + v.length, cuts = rs.filter(([s, e]) => s < end && e > off);
+      if (!cuts.length) continue;
+      const frag = document.createDocumentFragment(); let i = 0;
+      for (const [s, e] of cuts) {
+        const a = Math.max(0, s - off), b = Math.min(v.length, e - off);
+        if (a > i) frag.append(v.slice(i, a));
+        const sp = document.createElement("span"); sp.className = "ar"; sp.lang = "ar"; sp.textContent = v.slice(a, b); frag.append(sp); i = b;
+      }
+      if (i < v.length) frag.append(v.slice(i));
+      node.replaceWith(frag);
+    }
+  }
+  const AR_SEL = ".quote, .wotd .q, .qur";
+  new MutationObserver(() => document.querySelectorAll(AR_SEL).forEach(arabize)).observe(document.body, { childList: true, subtree: true });
+
+  // ---------- book pages (from the companion "Books of the Promised Messiah"; loaded only when needed) ----------
+  let BOOKS = null, booksLoading = null;
+  const loadBooks = () => booksLoading = booksLoading || fetch("books.json").then(r => r.ok ? r.json() : []).catch(() => []).then(b => BOOKS = b);
+  const docFor = name => (BOOKS || []).filter(b => b.gloss_book === name);
+  const fact = (b, ...keys) => { for (const [k, v] of b.facts) if (keys.some(x => k.toLowerCase().includes(x))) return v; return ""; };
+  const subtitle = b => (fact(b, "title (english)", "english title").split(/\s+[—–-]\s+/)[1] || "").replace(/[“”"]/g, "");
+  // muted small citations: "(Book, Ruhani Khazain, Vol. 1, p. 23)"
+  const prose = t => esc(t).replace(/\s?\(([^()]*(?:Vol\.|p\.|pp\.|catalogue|translation|Introduction)[^()]*)\)/g, ' <span class="pc">($1)</span>');
+  // strict spelling for links in passages: ھ and ہ stay different (بھی "also" is not بہی "quince")
+  const strict = s => String(s ?? "").replace(/[ً-ٰٟ]/g, "").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[ةۃۂ]/g, "ہ").replace(/\s+/g, "");
+  let strictIndex = null;
+  function linkUr(t) {                                         // glossary words in a passage become tappable
+    if (!strictIndex) { strictIndex = new Map(); for (const e of ALL()) if (e.kind !== "muhawara") for (const f of [e.word, ...(e.forms || [])]) { const k = strict(f); if (k.length >= 3 && !strictIndex.has(k)) strictIndex.set(k, e); } }
+    return t.split(/(\s+|[،۔؛:!؟?,.\[\]«»“”"()…'’\-–—]+)/).map(tok => {
+      const e = strictIndex.get(strict(tok));
+      return e ? `<button class="gw" data-go="w=${esc(e.word)}" title="${esc(gloss(e) || "")}">${esc(tok)}</button>` : esc(tok);
+    }).join("");
+  }
+  const quoteHTML = (x, label) => `<figure class="qt">
+      ${label || x.title ? `<figcaption>${esc(label || "")}${label && x.title ? " · " : ""}${esc(x.title || "")}</figcaption>` : ""}
+      ${x.ur.map(u => `<blockquote class="qur" dir="rtl">${linkUr(u)}</blockquote>`).join("")}
+      ${x.en ? `<blockquote class="qen"><span class="ql">${esc(x.en_label || "Translation")}${x.en_src ? ` · ${esc(x.en_src)}` : ""}</span>${esc(x.en)}</blockquote>` : ""}
+      ${x.ref ? `<div class="qref">Ruhani Khazain, ${esc(x.ref)}</div>` : ""}</figure>`;
+  const ulist = a => a.length ? `<ul class="bl">${a.map(t => `<li>${prose(t)}</li>`).join("")}</ul>` : "";
+  function partHTML(b, many, top = "") {
+    const rk = b.read && [0, b.read], en = b.en;   // the Urdu book (at its title page) and its official English translation   // the official English translation (checked), or null
+    // everything except the specimen sits closed; tap a heading to open it
+    const paras = arr => arr.map(x => `<p>${prose(x)}</p>`).join("");
+    const fold = (title, body) => body ? `<details class="bfold"><summary>${title}</summary><div class="bbody">${body}</div></details>` : "";
+    const shown = b.specimen.length ? b.specimen : b.quotes.slice(0, 1), rest = b.specimen.length ? b.quotes : b.quotes.slice(1);
+    const more = (arr, n) => arr.length > n ? `${arr.slice(0, n).map(t => `<p>${prose(t)}</p>`).join("")}<details><summary>Read more</summary>${arr.slice(n).map(t => `<p>${prose(t)}</p>`).join("")}</details>` : arr.map(t => `<p>${prose(t)}</p>`).join("");
+    return `<article class="bpart">
+      <div class="bhero"><div class="bt u">${esc(b.title_ur)}</div><div class="be">${esc(b.title)}${subtitle(b) ? ` <span>· ${esc(subtitle(b))}</span>` : ""}</div>
+        <div class="chips">${b.vol ? `<span>Ruhani Khazain, vol. ${b.vol}</span>` : ""}${b.year ? `<span>${esc(b.year)}</span>` : ""}${b.lang ? `<span>${esc(b.lang)}</span>` : ""}</div>
+        ${top}<div class="actions">${rk ? `<a class="act primary" href="${esc(rk[1])}" target="_blank" rel="noopener">Read the book on Al Islam ↗</a>` : ""}${en && en.url ? `<a class="act" href="${esc(en.url)}" target="_blank" rel="noopener" title="${esc(en.title || "")}">English translation ↗</a>` : ""}</div>
+        ${en && !en.url ? `<p class="entr">English translation: <i>${esc(en.title)}</i> (not yet in the online library)</p>` : ""}${!en ? `<p class="entr">No English translation yet</p>` : ""}</div>
+      ${fold("Background", paras(b.background))}${fold("About the book", paras(b.book))}${fold("Key themes", ulist(b.themes))}
+      ${fold("Key points", ulist(b.points))}${fold("Impact", paras(b.impact))}
+      ${shown.length ? `<section class="bsec"><h3>From the book</h3><p class="hint">Tap an underlined word to see its meaning.</p>
+        ${shown.map(x => quoteHTML(x, b.specimen.length ? "Specimen" : "")).join("")}
+        ${rest.length ? `<details class="bfold"><summary>More quotes from the book <span>${rest.length}</span></summary>${rest.map((x, i) => quoteHTML(x, "Quote " + (i + 1))).join("")}</details>` : ""}</section>` : ""}
+    </article>`;
+  }
+  async function bookView(name, n) {
+    setTabs("books"); setCtx(`<button class="tab" data-back>← Back</button>`);
+    view.innerHTML = `<p class="empty">Loading…</p>`;
+    await loadBooks();
+    const parts = n ? BOOKS.filter(b => b.n === +n) : docFor(name), nm = name || (parts[0] && parts[0].gloss_book);
+    const words = nm ? ALL().filter(e => e.refs.some(r => (r.book || e.book) === nm)) : [];
+    if (!parts.length && name) return list(`<span class="u">${esc(name)}</span>`, words, "books");
+    // the dictionary comes first: the book's difficult words sit inside the top card
+    const top = words.length ? `<button class="bwords top" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words from this book</span><span class="u">مشکل الفاظ</span> →</button>`
+      : `<p class="hint">Words from this book are being added.</p>`;
+    view.innerHTML = `<section class="fade book">${parts.map((b, i) => partHTML(b, parts.length > 1, i ? "" : top)).join("")}
+      ${words.length ? `<button class="bwords" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words and idioms from this book</span><span class="u">مشکل الفاظ</span> →</button>` : ""}
+      <p class="hint">Summaries and quotations follow An Introduction to the Hidden Treasures of Islam and the books on new.alislam.org.</p></section>`;
+    window.scrollTo(0, 0);
+  }
+  function quoteOfDay(el) {                                    // home page: a short quote, new each day
+    loadBooks().then(() => {
+      const pool = BOOKS.filter(b => /^Urdu/i.test(b.lang)).flatMap(b => b.quotes.filter(q => q.ur.length && q.en && q.ur.join(" ").length < 330 && /\p{Script=Arabic}/u.test(q.ur[0])).map(q => [b, q]));
+      if (!pool.length || !document.body.contains(el)) return;
+      const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), [b, q] = pool[(day * 7) % pool.length];
+      el.innerHTML = `<h2 class="sec-h">${L("Quote of the day", "آج کا اقتباس")}</h2>${quoteHTML(q, "")}
+        <button class="bwords" data-go="${b.gloss_book ? "b=" + esc(b.gloss_book) : "k=" + b.n}"><span>${esc(b.title)}</span><span class="u">${esc(b.title_ur)}</span> →</button>`;
+    });
+  }
+
+  // ---------- lists ----------
+  const PAGE = 60;
+  function list(title, items, tab) {
+    let shown = PAGE, level = store.get("rk-level", "all");
+    setTabs(tab || "");
+    const ctrl = () => setCtx(`<button class="tab" data-back>← Back</button>
+      ${[["all", "All words"], ["rare", "Rare today"], ["uncommon", "Uncommon"]].map(([k, l]) => `<button class="tab" data-level="${k}" aria-pressed="${k === level}">${l}</button>`).join("")}`);
+    const draw = () => {
+      ctrl();
+      const its = items.filter(e => level === "all" || e.level === level || e.kind === "muhawara");
+      view.innerHTML = `<section class="fade"><h2 class="sec-h">${title}<span class="lat">· ${its.length.toLocaleString()}</span></h2>
+        <div class="rows">${its.slice(0, shown).map(e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || "")}</span>
+          <span class="m">${tab === "c=his" && !e.self_def ? "<span class='beta' style='margin:0 6px 0 0'>Beta</span>" : ""}${esc(roman(e))}${roman(e) ? " · " : ""}<span class="u" style="font-size:14px">${esc(e.refs[0].book)}</span>, p. ${e.refs[0].page}${e.kind === "muhawara" ? " · idiom" : ""}${editor && e.status !== "sourced" ? " · needs review" : ""}</span></span>
+          <span class="w">${headHTML(e, false)}</span></button>`).join("") || `<p class="empty">${tab === "c=marks" ? "Tap ★ Save on any word to keep it here." : "Nothing here yet."}</p>`}</div>
+        ${its.length > shown ? `<button class="more" data-more>Show more</button>` : ""}</section>`;
+    };
+    ctx.onclick = ev => { const t = ev.target.closest("[data-level]"); if (t) { level = t.dataset.level; store.set("rk-level", level); shown = PAGE; draw(); } };
+    view.onclick = ev => { if (ev.target.closest("[data-more]")) { shown += PAGE; draw(); } };
+    draw();
+  }
+
+  // ---------- one word ----------
+  function wordView(e) {
+    setTabs(e.kind === "muhawara" ? "c=muhawara" : ""); setCtx(`<button class="tab" data-back>← Back</button>`);
+    const u = e.udb || {}, p = e.platts || {}, rk = e.rekhta || {}, ph = e.phillott;
+    const words = t => bare(t).split(/[^ء-ۯ]+/).filter(Boolean);
+    const overlap = (a, b) => { const A = new Set(words(a)), B = words(b); return B.length ? B.filter(w => A.has(w)).length / B.length : 1; };
+    const shownUr = cleanUr(u.urdu || (rk.urdu || [])[0] || "");
+    const extra = (rk.urdu || []).map(cleanUr).filter(m => m && m !== shownUr && overlap(shownUr, m) < .6);
+    const lang = langOf(e), sd = e.self_def, sa = !sd && e.self_def_auto ? e.self_def_auto[0] : null;
+    const useRk = !!rk.english;                       // Rekhta is tied to this exact word; Platts' first entry can be another word
+    const en = useRk ? cleanEn(rk.english) : (p.english ? cleanEn(p.english) : null);
+    const enSrc = !useRk && p.english ? `<a href="${esc(p.platts_url)}" target="_blank" rel="noopener">${esc((p.dict || "Platts").split(/[,(]/)[0].trim())} ↗</a>` : `<a href="${esc(rk.url)}" target="_blank" rel="noopener">Rekhta ↗</a>`;
+    view.innerHTML = `<article class="wcard fade">
+        <div class="whead">
+          <p class="word">${headHTML(e)}</p>
+          ${roman(e) ? `<div class="rom">${esc(roman(e))}</div>` : ""}
+          <div class="tags">${e.kind === "muhawara" ? `<span class="tag g">Idiom <span class="u">محاورہ</span></span>` : ""}${lang ? `<span class="tag g">${esc(lang)}</span>` : ""}${e.level === "rare" ? `<span class="tag">rare today</span>` : ""}${e.archaic ? `<span class="tag">archaic <span class="u">متروک</span></span>` : ""}${e.nbooks > 1 ? `<span class="tag">in ${e.nbooks} books</span>` : ""}${editor ? (e.status === "sourced" ? `<span class="tag ok">✓ sourced</span>` : `<span class="tag warn">needs review</span>`) : ""}</div>
+          <div class="actions">${u.audio ? `<button class="act" data-audio="${esc(u.audio)}">▶ Pronunciation</button>` : ""}
+            <button class="act ${marks.has(e.word) ? "on" : ""}" data-mark>★ ${marks.has(e.word) ? "Saved" : "Save"}</button>
+            <button class="act" data-copy>Copy</button></div>
+          ${!editor && e.status !== "sourced" ? `<p class="note"><span class="beta">Beta</span> This entry is still being checked.</p>` : ""}
+        </div>
+        <div class="wbody">
+          ${u.ghalat_ul_aam_flag ? `<div class="blk"><p class="ur" style="margin:0;color:var(--rose)">غلط العام — اس لفظ کا رائج تلفظ یا استعمال اصل سے بدل کر عام ہو چکا ہے اور درست مانا جاتا ہے۔</p></div>` : ""}
+          ${sd ? `<div class="his"><h4>حضرت مسیح موعود علیہ السلام کی بیان فرمودہ تشریح</h4><p class="quote ur">«${highlight(sd.quote, e.word, e.forms)}»</p>
+            <div class="src"><a href="${esc(sd.alislam)}" target="_blank" rel="noopener">${esc(e.book)}, p. ${sd.page} ↗</a></div></div>` : ""}
+          ${sa ? `<div class="his auto"><h4>ممکنہ تشریح — تصدیق باقی ہے <span class="beta">Beta</span></h4><p class="note" style="text-align:right;margin:0 0 4px">This passage may be his own explanation of the word. It is being confirmed.</p><p class="quote ur">«${highlight(sa.quote, e.word, e.forms)}»</p>
+            <div class="src">${esc(sa.book)}, p. ${sa.page} · ${refLink(sa)}</div></div>` : ""}
+          ${shownUr ? `<div class="blk"><h3>${L("Urdu meaning", "اردو معنی")}</h3><p class="mean-ur ur">${esc(shownUr)}</p>
+            <div class="src">${u.urdu ? `<a href="${esc(u.udb_url)}" target="_blank" rel="noopener">Urdu Lughat ↗</a>` : `<a href="${esc(rk.url)}" target="_blank" rel="noopener">Rekhta ↗</a>`}</div></div>` : ""}
+          ${extra.length ? `<div class="blk"><h3>${L("Also", "دیگر معانی")}</h3>${extra.map(m => `<p class="mean-ur ur">${esc(m)}</p>`).join("")}</div>` : ""}
+          ${ph ? `<div class="blk"><h3>${L("Meaning of the idiom", "")}</h3><p class="mean-en">${esc(ph.en)}</p>
+            <div class="src"><a href="https://archive.org/details/khaznaemuhawarto00philuoft/page/n${(ph.pdf_page || ph.page) - 1}/mode/1up" target="_blank" rel="noopener">Khazana-e-Muhawarat, p. ${ph.page} ↗</a></div></div>` : ""}
+          ${en && en.text && !ph ? `<div class="blk"><h3>${L("English meaning", "")}</h3><p class="mean-en">${esc(en.text)}${en.pos ? ` <span class="pos">(${esc(en.pos)})</span>` : ""}</p><div class="src">${enSrc}</div></div>` : ""}
+          <div class="blk"><h3>${L("In his books", "کتب میں استعمال")}</h3>
+            ${e.refs.map(r => `<div class="ref"><p class="quote ur">«${highlight(r.quote, e.word, (e.forms || []).concat(r.as_written ? [r.as_written] : []))}»</p>
+              <div class="cite"><span class="ur">${esc(r.book || e.book)}، روحانی خزائن جلد ${ud(r.vol || e.vol)}، صفحہ ${ud(r.page)}</span><span>${refLink(r)}</span></div></div>`).join("")}
+            ${e.occurrences > e.refs.length ? `<div class="src">Used ${e.occurrences} times in his books.</div>` : ""}</div>
+          ${editor && (e.flags || []).length ? `<div class="blk"><h3>${L("Still to check", "")}</h3><ul class="flags">${e.flags.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>` : ""}
+        </div></article>`;
+    view.onclick = ev => {
+      const a = ev.target.closest("[data-audio]"); if (a) { new Audio(a.dataset.audio).play().catch(() => {}); return; }
+      const m = ev.target.closest("[data-mark]");
+      if (m) { marks.has(e.word) ? marks.delete(e.word) : marks.add(e.word); store.set("rk-marks", [...marks]); m.classList.toggle("on"); m.textContent = "★ " + (marks.has(e.word) ? "Saved" : "Save"); return; }
+      const c = ev.target.closest("[data-copy]");
+      if (c) { const t = `${aerab(e)} — ${gloss(e)}\n${urMean(e)}\n${e.refs[0].book}، روحانی خزائن جلد ${e.vol}، صفحہ ${e.refs[0].page}`;
+        navigator.clipboard.writeText(t).then(() => { c.textContent = "Copied ✓"; }).catch(() => { c.textContent = "Copy failed"; }); }
+    };
+    window.scrollTo({ top: 0 });
+  }
+
+  // ---------- search ----------
+  let hay = null;
+  function search(q) {
+    const b = bare(q).toLowerCase().trim();
+    if (!b) return home();
+    if (!hay) hay = new Map(RAW.map(e => [e, [e.word, aerab(e), roman(e), gloss(e), urMean(e), ...(e.forms || [])].map(bare).join(" ").toLowerCase()]));
+    const starts = [], has = [];
+    for (const e of ALL()) { if (bare(e.word).startsWith(b)) starts.push(e); else if (hay.get(e).includes(b)) has.push(e); }
+    list(`Results for “${esc(q)}”`, starts.concat(has));
+  }
+
+  // ---------- word ticker (top right): a new word every five minutes ----------
+  const tick = document.getElementById("tick");
+  const tpool = (() => { const p = RAW.filter(e => showcase(e) && roman(e)); let s = 7;
+    for (let i = p.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; })();
+  let tword = null;
+  function showTick(animate) {
+    if (!tpool.length) return;
+    const slot = Math.floor(Date.now() / 3e5);                     // five-minute slots
+    const e = tpool[slot % tpool.length]; if (e === tword) return; tword = e;
+    const paint = () => { tick.innerHTML = `<span class="tw">${headHTML(e, false)}</span><span class="tm">${esc(roman(e))} · ${esc(gloss(e).slice(0, 38))}</span>`;
+      tick.hidden = false; tick.classList.remove("out"); if (animate) { tick.classList.add("in"); setTimeout(() => tick.classList.remove("in"), 600); } };
+    if (animate && !tick.hidden) { tick.classList.add("out"); setTimeout(paint, 450); } else paint();
+  }
+  tick.onclick = () => tword && go("#w=" + encodeURIComponent(tword.word));
+  showTick(false); setInterval(() => showTick(true), 15000);
+
+  // ---------- about ----------
+  const aboutBtn = document.getElementById("aboutbtn"), aboutEl = document.getElementById("about");
+  function drawAbout() {
+    const all = RAW, n = f => all.filter(f).length;
+    aboutEl.innerHTML = `<div class="about"><p style="margin-top:0">A glossary of difficult words, period words and idioms in Ruhani Khazain, each shown with its meaning and the places it is used, linked to the Al Islam library.</p>
+      <dl><dt>Words and idioms</dt><dd>${n(hasMeaning).toLocaleString()}</dd><dt>Idioms</dt><dd>${n(e => e.kind === "muhawara")}</dd>
+      <dt>Words he explained himself</dt><dd>${n(e => e.self_def || e.self_def_auto)}</dd><dt>References checked page by page</dt><dd>${n(e => e.refs[0].newlib_status === "verified").toLocaleString()}</dd></dl>
+      <label><input type="checkbox" id="edmode" ${editor ? "checked" : ""}> Show editing notes (for reviewers)</label>
+      <p class="src">Screenshot reading uses UTRNet (Abdur Rahman, Arnab Ghosh and Chetan Arora, ICDAR 2023), licensed CC BY-NC 4.0.</p></div>`;
+    document.getElementById("edmode").onchange = ev => { editor = ev.target.checked; store.set("rk-editor", editor); hay = null; route(); };
+  }
+  aboutBtn.onclick = () => { aboutEl.hidden = !aboutEl.hidden; if (!aboutEl.hidden) drawAbout(); };
+
+  // ---------- find words in a pasted passage or a screenshot ----------
+  let formIndex = null;
+  function buildIndex() {
+    formIndex = new Map();
+    for (const e of ALL()) { if (e.kind === "muhawara") continue;
+      for (const f of [e.word, ...(e.forms || [])]) { const k = bare(f).replace(/\s+/g, ""); if (k.length >= 2 && !formIndex.has(k)) formIndex.set(k, e); } }
+  }
+  function findIn(text, minLen = 2) {
+    if (!formIndex) buildIndex();
+    const toks = (String(text).match(/[؀-ۿ]+/g) || []).map(t => bare(t));
+    const found = new Map();
+    toks.forEach((t, i) => { const e = t.length >= minLen && formIndex.get(t); if (e && !found.has(e.word)) found.set(e.word, { e, at: i }); });
+    for (const e of ALL()) {                                   // idioms: the words in order, last word any form of the verb
+      if (e.kind !== "muhawara") continue;
+      const ws = bare(e.word).split(/\s+/), last = ws[ws.length - 1].replace(/نا$/, "");
+      for (let i = 0; i + ws.length <= toks.length; i++) {
+        if (ws.slice(0, -1).every((w, j) => toks[i + j] === w) && toks[i + ws.length - 1].startsWith(last)) { if (!found.has(e.word)) found.set(e.word, { e, at: i }); break; }
+      }
+    }
+    return [...found.values()].sort((a, b) => a.at - b.at).map(x => x.e);
+  }
+  function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  // Screenshot reading: UTRNet-Small (Rahman, Ghosh & Arora, ICDAR 2023; CC BY-NC 4.0), run in the browser with onnxruntime-web.
+  // Same steps as the original: split into text lines, cut long lines into pieces, mirror, height 32, width up to 400, CTC decode.
+  const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+  let ocrModel = null, ocrChars = null, ocrLoading = null, ocrSay = () => {};
+  const OCR_WORKER = `importScripts("${ORT}ort.min.js"); ort.env.wasm.wasmPaths = "${ORT}"; ort.env.wasm.numThreads = 1;
+let s, chars;
+onmessage = async ev => { const m = ev.data;
+  try {
+    if (m.init) { chars = m.chars; s = await ort.InferenceSession.create(m.graph, { executionProviders: ["wasm"], externalData: [{ path: "weights.bin", data: m.w }] }); postMessage({ ready: true }); return; }
+    const r = await s.run({ img: new ort.Tensor("float32", m.t, [1, 1, 32, 400]) }), lg = r.logits.data, T = r.logits.dims[1], K = r.logits.dims[2];
+    let txt = "", prev = 0;
+    for (let i = 0; i < T; i++) { let b = 0; for (let k = 1; k < K; k++) if (lg[i * K + k] > lg[i * K + b]) b = k; if (b && b !== prev) txt += chars[b]; prev = b; }
+    postMessage({ id: m.id, txt });
+  } catch (e) { postMessage({ id: m.id, err: String(e) }); }
+};`;
+  function runPool(jobs, say) {                                  // hand the pieces out to the workers; results come back in order
+    return new Promise((ok, no) => {
+      const res = new Array(jobs.length); let next = 0, done = 0;
+      const feed = wk => { if (next >= jobs.length) return; const id = next++; wk.postMessage({ id, t: jobs[id] }, [jobs[id].buffer]); };
+      for (const wk of ocrModel) {
+        wk.onmessage = ev => { const m = ev.data; if (m.err) return no(m.err); res[m.id] = m.txt; done++;
+          say(`Reading the text… ${Math.round(done / jobs.length * 100)}%`, done / jobs.length); if (done === jobs.length) ok(res); else feed(wk); };
+        feed(wk);
+      }
+      if (!jobs.length) ok(res);
+    });
+  }
+  async function getBytes(url, onPart) {                       // download with progress
+    const r = await fetch(url), n = +r.headers.get("content-length") || 0, rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onPart(value.length, n); }
+    const out = new Uint8Array(got); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
+  }
+  function loadReader(say) {
+    if (say) ocrSay = say;                        // starts as soon as the Passage page opens
+    return ocrLoading = ocrLoading || (async () => {
+      let got = 0; const tick = d => { got += d; ocrSay(`Getting the Urdu text reader ready (first time only)… ${Math.min(99, Math.round(got / 11e6 * 100))}%`, Math.min(.99, got / 11e6)); };
+      const [graph, pack, man, chars] = await Promise.all([getBytes("ocr/utrnet_graph.onnx", tick), getBytes("ocr/utrnet_q8.bin", tick),
+        fetch("ocr/utrnet_q8.json").then(r => r.json()), fetch("ocr/utrnet_chars.json").then(r => r.json())]);
+      const w = new Uint8Array(man.total), wf = new Float32Array(w.buffer);   // rebuild the full weights once: int8 x scale per row
+      for (const [off, ln, rows, so, qo] of man.t) {
+        if (!rows) { w.set(pack.subarray(so, so + ln), off); continue; }
+        const s = new Float32Array(pack.buffer, so, rows), q = new Int8Array(pack.buffer, qo, ln / 4), per = ln / 4 / rows, b = off / 4;
+        for (let r = 0; r < rows; r++) for (let i = 0; i < per; i++) wf[b + r * per + i] = q[r * per + i] * s[r];
+      }
+      // several readers side by side (one per spare processor core), each in its own background worker
+      const n = Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
+      const url = URL.createObjectURL(new Blob([OCR_WORKER], { type: "text/javascript" }));
+      ocrModel = await Promise.all(Array.from({ length: n }, () => new Promise((ok, no) => {
+        const wk = new Worker(url); wk.onerror = e => no(e.message || "worker failed");
+        wk.onmessage = ev => ev.data.ready ? ok(wk) : no(ev.data.err); wk.postMessage({ init: true, graph, w, chars });
+      })));
+      ocrChars = chars;
+    })().catch(e => { ocrLoading = null; throw e; });
+  }
+  async function readImage(file, say) {
+    say(ocrModel ? "Reading the text…" : "Getting the Urdu text reader ready (first time only)…", 0);
+    await loadReader(say);
+    const bmp = await createImageBitmap(file), P = 8;
+    const src = document.createElement("canvas"); src.width = bmp.width + 2 * P; src.height = bmp.height + 2 * P;
+    const sc = src.getContext("2d", { willReadFrequently: true }); sc.fillStyle = "#fff"; sc.fillRect(0, 0, src.width, src.height); sc.drawImage(bmp, P, P); bmp.close();             // the image itself is never saved or uploaded
+    const W = src.width, H = src.height, px = sc.getImageData(0, 0, W, H).data, gray = new Float32Array(W * H);
+    let sum = 0; for (let i = 0; i < W * H; i++) { gray[i] = 0.299 * px[4 * i] + 0.587 * px[4 * i + 1] + 0.114 * px[4 * i + 2]; sum += gray[i]; }
+    if (sum / (W * H) < 128) {                                   // dark-mode screenshot: invert to dark text on white
+      for (let i = 0; i < W * H; i++) gray[i] = 255 - gray[i];
+      const id = sc.getImageData(0, 0, W, H); for (let i = 0; i < W * H; i++) id.data[4 * i] = id.data[4 * i + 1] = id.data[4 * i + 2] = gray[i]; sc.putImageData(id, 0, 0);
+    }
+    const rows = new Float32Array(H); for (let y = 0; y < H; y++) { let c = 0; for (let x = 0; x < W; x++) if (gray[y * W + x] < 128) c++; rows[y] = c; }
+    const base = [...rows].sort((a, b) => a - b)[Math.floor(H * 0.1)] + Math.max(12, W * 0.011), lines = [];
+    let st = -1; for (let y = 0; y <= H; y++) { const ink = y < H && rows[y] > base; if (ink && st < 0) st = y; if (!ink && st >= 0) { if (y - st > 12) lines.push([st, y]); st = -1; } }
+    const cv = document.createElement("canvas"); cv.width = 400; cv.height = 32; const c = cv.getContext("2d", { willReadFrequently: true });
+    const jobs = [], owner = [];
+    for (let li = 0; li < lines.length; li++) {
+      const a = Math.max(0, lines[li][0] - 3), b = Math.min(H, lines[li][1] + 3), h = b - a, cw = h * 12;
+      const col = new Float32Array(W); for (let y = a; y < b; y++) for (let x = 0; x < W; x++) if (gray[y * W + x] < 128) col[x]++;
+      for (let s = W, x0; s > 0; s = x0) {                       // right to left, the reading order; cut in the widest gap between words
+        x0 = Math.max(0, s - cw);
+        if (x0 > 0) { let best = x0, run = 0, bestRun = -1; for (let x = Math.max(1, s - Math.round(cw * 1.25)); x <= s - Math.round(cw * 0.6); x++) { run = col[x] === 0 ? run + 1 : 0; if (run > bestRun || (run === bestRun && run > 0)) { bestRun = run; best = x - (run >> 1); } } if (bestRun > 0) x0 = best; }
+        const w = s - x0, rw = Math.min(400, Math.ceil(32 * (w + 8) / (h + 8)));
+        c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#fff"; c.fillRect(0, 0, 400, 32); c.imageSmoothingQuality = "high";
+        c.setTransform(-1, 0, 0, 1, rw, 0);                        // mirror, as the model was trained
+        c.drawImage(src, x0 - 4, a - 4, w + 8, h + 8, 0, 0, rw, 32);
+        const d = c.getImageData(0, 0, 400, 32).data, t = new Float32Array(32 * 400);
+        for (let y = 0; y < 32; y++) for (let x = 0; x < 400; x++) {
+          const k = 4 * (y * 400 + Math.min(x, rw - 1));            // pad with the last column
+          t[y * 400 + x] = ((0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2]) / 255 - 0.5) / 0.5;
+        }
+        jobs.push(t); owner.push(li);
+      }
+    }
+    say("Reading the text… 0%", 0);
+    const res = await runPool(jobs, say), out = lines.map(() => []);
+    res.forEach((txt, i) => out[owner[i]].push(txt));
+    return out.map(p => p.join(" ").trim()).filter(Boolean).join("\n");
+  }
+  let lastScan = { text: "", img: false };
+  function scanView() {
+    setTabs(""); setCtx(`<button class="tab" data-back>← Back</button>`);
+    view.innerHTML = `<section class="fade"><h2 class="sec-h">${L("Find words in a passage", "عبارت کے مشکل الفاظ")}</h2>
+      <div class="scan"><textarea id="ptext" class="ur" placeholder="کتاب کی عبارت یہاں چسپاں کریں · Paste a passage from the books"></textarea>
+      <div class="scanrow"><button class="act primary" id="pgo" type="button">Find difficult words</button>
+        <!--OCR--><label class="act" for="pimg">Use a screenshot or photo</label><input type="file" id="pimg" accept="image/*" hidden><!--/OCR-->
+        <span class="src" id="pstat"></span></div><div class="pbar" id="pbar" hidden><i></i></div></div>
+      <div id="pres"></div></section>`;
+    const say = (m, frac) => {                                   // status line + progress bar (bar hidden when no fraction is given)
+      const el = document.getElementById("pstat"), bar = document.getElementById("pbar"); if (el) el.textContent = m;
+      if (bar) { bar.hidden = frac === undefined; if (frac !== undefined) bar.firstChild.style.width = Math.round(frac * 100) + "%"; }
+    };
+    if (document.getElementById("pimg")) loadReader().catch(() => {});   // fetch the reader in the background
+    const show = (text, fromImage) => {
+      const hits = findIn(text, fromImage ? 4 : 2), box = document.getElementById("pres");
+      say((hits.length ? `${hits.length} word${hits.length > 1 ? "s" : ""} from the glossary found.` : "No glossary words found in this passage.")
+        + (fromImage ? " Text read from images can contain mistakes: correct it in the box above and tap Find again." : ""));
+      box.innerHTML = hits.length ? `<div class="rows" style="margin-top:16px">${hits.map(e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || urMean(e) || "")}</span>
+        <span class="m">${esc(roman(e))}${e.kind === "muhawara" ? " · idiom" : ""}</span></span><span class="w">${headHTML(e, false)}</span></button>`).join("")}</div>` : "";
+    };
+    const ta = document.getElementById("ptext");
+    ta.oninput = () => { lastScan.text = ta.value; };
+    document.getElementById("pgo").onclick = () => { lastScan = { text: ta.value, img: false }; show(ta.value); };
+    if (lastScan.text) { ta.value = lastScan.text; show(lastScan.text, lastScan.img); }   // back from a word: keep the passage and its words
+    const img = document.getElementById("pimg");
+    if (img) img.onchange = async () => {
+      const f = img.files[0]; if (!f) return;
+      try { const text = (await readImage(f, say)).trim(); lastScan = { text, img: true }; if (document.getElementById("ptext")) { document.getElementById("ptext").value = text; show(text, true); } }
+      catch (err) { console.warn(err); say("The image could not be read here. Paste the text instead."); }
+      finally { img.value = ""; }                                // let go of the picture as soon as it is read
+    };
+  }
+
+  // ---------- routing: #w=word  #q=text  #c=category  #b=book  #l=letter  #books ----------
+  function route() {
+    view.onclick = null; ctx.onclick = null;
+    const h = decodeURIComponent(location.hash.slice(1)), i = h.indexOf("="), k = i < 0 ? h : h.slice(0, i), v = i < 0 ? "" : h.slice(i + 1);
+    if (k === "w" && byWord.has(v)) return wordView(byWord.get(v));
+    if (k === "q") { qInput.value = v; return search(v); }
+    if (k === "books") return books();
+    if (k === "scan") return scanView();
+    if (k === "c") { const cat = CATS.find(c => c.k === v); if (cat) return list(`${L(cat.en, cat.ur)}`, ALL().filter(cat.f), "c=" + v); }
+    if (k === "b") return bookView(v);
+    if (k === "k") return bookView("", v);
+    if (k === "bw") return list(`<span class="u">${esc(v)}</span>`, ALL().filter(e => e.refs.some(r => (r.book || e.book) === v)), "books");
+    if (k === "l") return list(`<span class="u">${esc(v)}</span>`, ALL().filter(e => bare(e.word).startsWith(v)).sort((a, b) => bare(a.word).localeCompare(bare(b.word), "ur")));
+    home();
+  }
+  window.addEventListener("hashchange", route);
+  document.addEventListener("click", ev => {
+    const t = ev.target.closest("[data-go],[data-back]"); if (!t) return;
+    if (t.dataset.back !== undefined) { history.length > 1 ? history.back() : go(""); return; }
+    const h = t.dataset.go; const i = h.indexOf("=");
+    go(i < 0 ? "#" + h : "#" + h.slice(0, i + 1) + encodeURIComponent(h.slice(i + 1)));
+  });
+  let timer; qInput.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => {
+    const v = qInput.value.trim(); history.replaceState(null, "", v ? "#q=" + encodeURIComponent(v) : location.pathname); view.onclick = null; ctx.onclick = null; search(v); }, 180); });
+
+  const root = document.documentElement, th = store.get("rk-theme", null); if (th) root.dataset.theme = th;
+  document.getElementById("theme").onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark"; store.set("rk-theme", root.dataset.theme);
+  };
+  route();
+})();
+</script>
+</body>
+</html>

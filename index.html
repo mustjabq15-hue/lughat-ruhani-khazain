@@ -287,6 +287,57 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
 
 /* installed (home-screen) app: iPhone draws a blur under the status bar; start the title below it */
 @media (display-mode: standalone) { .band { padding-top: calc(34px + env(safe-area-inset-top, 0px)); } }
+
+/* ---------- practice ---------- */
+.study { max-width: 640px; margin: 0 auto; }
+.s-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.s-stats div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px; text-align: center; }
+.s-stats b { display: block; font: 700 22px var(--ui); color: var(--emerald-2); } .s-stats span { font: 11px var(--ui); color: var(--muted); }
+:root[data-theme="dark"] .s-stats b { color: var(--gold-2); }
+.s-deck { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; font: 14px var(--ui); }
+.s-deck select { flex: 1; min-width: 0; font: 15px var(--ui); padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.s-count { color: var(--muted); font-size: 13px; }
+.s-modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.s-mode { text-align: left; border: 1px solid var(--line); background: linear-gradient(145deg, var(--card), var(--gold-soft)); border-radius: 18px; padding: 12px 14px; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; gap: 2px; box-shadow: var(--shadow); transition: transform .15s; }
+.s-mode:hover { transform: translateY(-2px); border-color: var(--gold); }
+.s-mode .u { font-size: 20px; line-height: 1.7; color: var(--gold); text-align: right; } .s-mode b { font: 600 15px var(--ui); } .s-mode .d { font: 12px/1.4 var(--ui); color: var(--muted); }
+.s-h { font: 600 12px var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 22px 0 8px; }
+.s-books { display: grid; gap: 8px; } .s-book { display: grid; grid-template-columns: 1fr; gap: 4px; text-align: right; border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 8px 14px; cursor: pointer; color: var(--ink); }
+.s-book .u { font-size: 19px; line-height: 1.7; } .s-book .d { font: 12px var(--ui); color: var(--muted); text-align: left; }
+.s-bar { height: 6px; border-radius: 99px; background: var(--gold-soft); overflow: hidden; } .s-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--emerald-2), var(--gold)); border-radius: inherit; }
+.bk .s-bar { grid-column: 1 / -1; width: 100%; margin-top: 4px; } .bk { flex-wrap: wrap; }
+.s-bk { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; margin: 0 0 14px; font: 12px var(--ui); color: var(--muted); }
+.s-bk .s-bar { grid-column: 1 / -1; } .s-bk .act { justify-self: end; }
+.s-top { display: flex; justify-content: space-between; font: 13px var(--ui); color: var(--muted); }
+.s-prog { height: 5px; background: var(--gold-soft); border-radius: 99px; margin: 6px 0 16px; overflow: hidden; } .s-prog i { display: block; height: 100%; background: var(--gold); transition: width .3s; }
+.s-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; text-align: center; box-shadow: var(--shadow); }
+.s-card .w { font: 64px/1.8 var(--ur); }
+.s-flash { cursor: pointer; min-height: 240px; display: flex; flex-direction: column; justify-content: center; }
+.s-rom { font-style: italic; color: var(--muted); margin-top: -8px; } .s-say { border: 0; background: none; cursor: pointer; font-size: 16px; }
+.s-mean { font: 20px/1.5 var(--en); margin: 10px 0 0; } .s-mean.big { font-size: 22px; }
+.s-ur { font-size: 21px; line-height: 2; color: var(--link); } .s-ph { font-size: 19px; line-height: 2.2; margin: 10px 0 0; text-align: right; }
+.s-q { font: 600 12px var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--rose); margin: 8px 0 0; }
+.blank { color: var(--gold); letter-spacing: 2px; }
+.s-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.s-grade button { padding: 12px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 14px var(--ui); cursor: pointer; }
+.s-grade [data-g="again"] { color: var(--rose); } .s-grade [data-g="easy"] { color: var(--ok); }
+.s-opts { display: grid; gap: 8px; margin-top: 14px; } .ur-opts { grid-template-columns: 1fr 1fr; }
+.s-opt { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 16px/1.4 var(--en); cursor: pointer; transition: background .2s; }
+.ur-opts .s-opt, .u-opt { text-align: center; } .s-opt .u { display: block; font: 24px/1.8 var(--ur); } .s-opt .r { display: block; font: italic 12px var(--ui); color: var(--muted); }
+.s-opt.ok { background: var(--ok-soft); border-color: var(--ok); } .s-opt.no { background: var(--rose-soft); border-color: var(--rose); } .s-opt.dim { opacity: .5; } .s-opt.sel { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.s-opt.gone { visibility: hidden; }
+.s-fb { margin-top: 12px; text-align: left; font: 15px/1.6 var(--en); } .s-fb.ok { border-color: var(--ok); } .s-fb.no { border-color: var(--rose); } .s-fb .u { font-size: 20px; } .s-fb .act { margin-top: 10px; }
+.s-match { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; } .s-match > div { display: grid; gap: 8px; align-content: start; } .s-match .s-opt { font-size: 14px; }
+.s-done .big { font-size: 46px; color: var(--gold); line-height: 1.8; } .s-done .actions { justify-content: center; }
+.s-word { text-align: center; font-size: 40px; line-height: 1.8; min-height: 72px; } .s-msg { text-align: center; min-height: 26px; font: 14px var(--ui); color: var(--muted); }
+.hive { display: flex; flex-direction: column; align-items: center; margin: 6px 0 14px; direction: rtl; } .hive .hr { display: flex; gap: 6px; margin-top: -10px; } .hive .hr:first-child { margin-top: 0; }
+.hx { width: 80px; }
+.hx { height: 70px; border: 0; cursor: pointer; font: 30px/1 var(--ur); color: var(--ink); background: var(--gold-soft); clip-path: polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%); transition: transform .1s; }
+.hx:active { transform: scale(.92); } .hx.mid { background: var(--rose); color: #fff; }
+.s-found { display: flex; flex-wrap: wrap; gap: 6px; direction: rtl; margin: 12px 0; } .s-found span { font: 18px/1.8 var(--ur); padding: 0 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); }
+.s-found span.g { border-color: var(--gold); color: var(--gold); } .s-found span.miss { opacity: .5; }
+@media (max-width: 640px) { .s-stats b { font-size: 18px; } .s-card .w { font-size: 52px; } .hx { width: 72px; height: 64px; } .s-modes { gap: 8px; } }
+
 /* ---------- opening screen: the couplet comes in from a blur, then dissolves into the app ---------- */
 .splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; text-align: center; cursor: pointer;
   padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
@@ -414,7 +465,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     { k: "marks", ur: "محفوظ الفاظ", en: "Saved", accent: "#b4473d", f: e => marks.has(e.word), hidden: true },
     { k: "review", ur: "نظرِ ثانی", en: "Needs review", accent: "#b4473d", f: e => e.status !== "sourced", editorOnly: true },
   ];
-  const TABS = [["", "Home", "سرورق"], ["c=muhawara", "Idioms", "محاورات"], ["c=his", "His explanations", "تشریحات", true], ["books", "Books", "کتب"], ["c=marks", "Saved", "محفوظ"]];
+  const TABS = [["", "Home", "سرورق"], ["c=muhawara", "Idioms", "محاورات"], ["c=his", "His explanations", "تشریحات", true], ["books", "Books", "کتب"], ["study", "Practice", "مشق"], ["c=marks", "Saved", "محفوظ"]];
   const byWord = new Map(RAW.map(e => [e.word, e]));
   const L = (en, ur) => `<span class="lat">${en}</span>${ur ? `<span class="u">${ur}</span>` : ""}`;
 
@@ -489,7 +540,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     view.innerHTML = `<section class="fade"><h2 class="sec-h">${L("Ruhani Khazain volume", "روحانی خزائن جلد")}</h2>
       <div class="vols">${vols.map(v => `<button class="vol" data-vol="${v}" aria-pressed="${v === vol}">${v}</button>`).join("")}</div>
       <div class="blist">${list.filter(b => b.vol === vol).map(b => { const d = docFor(b.book)[0];
-        return `<button class="bk" data-go="b=${esc(b.book)}"><span class="n">${d ? `<span class="bkn">${esc(d.title)}</span>` : ""}${b.n.toLocaleString()} word${b.n > 1 ? "s" : ""}</span><span class="nm">${esc(b.book)}</span></button>`; }).join("")}
+        return `<button class="bk" data-go="b=${esc(b.book)}"><span class="n">${d ? `<span class="bkn">${esc(d.title)}</span>` : ""}${b.n.toLocaleString()} word${b.n > 1 ? "s" : ""}</span><span class="nm">${esc(b.book)}</span>${(() => { const pr = bookProgress(b.book); return pr.done ? bar(pr.done, pr.n) : ""; })()}</button>`; }).join("")}
         ${(BOOKS || []).filter(d => d.vol === vol && !d.gloss_book).map(d => `<button class="bk" data-go="k=${d.n}"><span class="n"><span class="bkn">${esc(d.title)}</span>words coming</span><span class="nm">${esc(d.title_ur)}</span></button>`).join("")}</div></section>`;
     if (!BOOKS) loadBooks().then(() => { if (location.hash.startsWith("#books") || !location.hash) books(vol); });
     view.onclick = ev => { const t = ev.target.closest("[data-vol]"); if (t) { store.set("rk-vol", +t.dataset.vol); books(+t.dataset.vol); } };
@@ -587,6 +638,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     if (!parts.length && name) return list(`<span class="u">${esc(name)}</span>`, words, "books");
     // the dictionary comes first: the book's difficult words sit inside the top card
     const top = words.length ? `<button class="bwords top" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words from this book</span><span class="u">مشکل الفاظ</span> →</button>`
+        + (() => { const pr = bookProgress(nm); return pr.n ? `<div class="s-bk">${bar(pr.done, pr.n)}<span>${pr.done} of ${pr.n} learned</span><button class="act" data-go="p=${encodeURIComponent("flash|b:" + nm)}">Practise this book</button></div>` : ""; })()
       : `<p class="hint">Words from this book are being added.</p>`;
     view.innerHTML = `<section class="fade book">${parts.map((b, i) => partHTML(b, parts.length > 1, i ? "" : top)).join("")}
       ${words.length ? `<button class="bwords" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words and idioms from this book</span><span class="u">مشکل الفاظ</span> →</button>` : ""}
@@ -634,7 +686,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
         const bk = (e.refs[0].book || e.book), head = saved && order === "book" && bk !== last ? `<h3 class="grp"><span class="u">${esc(bk)}</span><span>vol. ${e.refs[0].vol || e.vol}</span></h3>` : "";
         last = bk; return head + row(e);
       }).join("");
-      const sortRow = saved && its.length > 1 ? `<div class="sortrow"><span>Sort</span>${[["recent", "Recently saved"], ["oldest", "First saved"], ["book", "By book"], ["abc", "ا ب پ"]].map(([k, l]) => `<button class="act ${k === order ? "on" : ""}" data-order="${k}">${l}</button>`).join("")}</div>` : "";
+      const sortRow = saved && its.length > 1 ? `<div class="sortrow"><button class="act primary" data-go="p=${encodeURIComponent("flash|saved")}">Practise saved words</button><span>Sort</span>${[["recent", "Recently saved"], ["oldest", "First saved"], ["book", "By book"], ["abc", "ا ب پ"]].map(([k, l]) => `<button class="act ${k === order ? "on" : ""}" data-order="${k}">${l}</button>`).join("")}</div>` : "";
       view.innerHTML = `<section class="fade"><h2 class="sec-h">${title}<span class="lat">· ${its.length.toLocaleString()}</span></h2>${sortRow}
         <div class="rows">${rows || `<p class="empty">${saved ? "Tap ★ Save on any word to keep it here." : "Nothing here yet."}</p>`}</div>
         ${its.length > shown ? `<button class="more" data-more>Show more</button>` : ""}</section>`;
@@ -651,6 +703,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
 
   // ---------- one word ----------
   function wordView(e) {
+    markSeen(e);
     setTabs(e.kind === "muhawara" ? "c=muhawara" : ""); setCtx(`<button class="tab" data-back>← Back</button>`);
     const u = e.udb || {}, p = e.platts || {}, rk = e.rekhta || {}, ph = e.phillott;
     const words = t => bare(t).split(/[^ء-ۯ]+/).filter(Boolean);
@@ -890,6 +943,245 @@ onmessage = async ev => { const m = ev.data;
     };
   }
 
+  // ---------- مشق · Practice: progress, flashcards and games (all progress stays on this device) ----------
+  // Progress per word: { box: 0–5 (Leitner box), due: time, right, wrong, seen }. "Learned" = box 3 or more.
+  let prog = store.get("rk-prog", {});
+  const saveProg = () => store.set("rk-prog", prog);
+  const DAY = 864e5, BOX_WAIT = [0, 1, 3, 7, 16, 35];          // days until a card comes back, by box
+  const P = w => prog[w] || (prog[w] = { box: 0, due: 0, right: 0, wrong: 0 });
+  const learned = w => (prog[w] && prog[w].box >= 3);
+  const learning = w => prog[w] && (prog[w].wrong > 0 || prog[w].box > 0) && prog[w].box < 3;
+  function markSeen(e) { if (!prog[e.word]) { P(e.word).seen = Date.now(); saveProg(); } }
+  function grade(w, how) {                                      // how: again | hard | good | easy
+    const p = P(w), now = Date.now();
+    if (how === "again") { p.box = 0; p.wrong++; p.due = now + 10 * 6e4; }
+    else { p.right++; p.box = Math.min(5, p.box + (how === "easy" ? 2 : how === "good" ? 1 : 0)); p.due = now + BOX_WAIT[p.box] * DAY + (how === "hard" ? DAY : 0); }
+    if (!marks.has(w) && how === "again") { /* wrong answers go to the learning list automatically (via prog) */ }
+    streakTick(); saveProg();
+  }
+  function streakTick() {
+    const s = store.get("rk-streak", { last: "", n: 0 }), today = new Date().toDateString(), y = new Date(Date.now() - DAY).toDateString();
+    if (s.last !== today) { s.n = s.last === y ? s.n + 1 : 1; s.last = today; store.set("rk-streak", s); }
+  }
+  // words that make good questions: a clear checked meaning
+  const shortGloss = e => { const g = (gloss(e) || "").replace(/\s*\([^)]*\)/g, "").split(/[;:]|\. /)[0].trim(); return g.length > 46 ? g.slice(0, 44).replace(/[ ,]+\S*$/, "") + "…" : g; };
+  const quizable = e => e.kind !== "muhawara" && e.status === "sourced" && shortGloss(e).length >= 3 && !/q\.v\.|^see |^=|ditto/i.test(gloss(e) || "");
+  const bookOf = e => e.refs[0].book || e.book;
+  function deck(spec) {                                         // all | saved | learning | b:<book> | lvl:rare | lvl:uncommon
+    const all = ALL().filter(quizable);
+    if (spec === "saved") return all.filter(e => marks.has(e.word));
+    if (spec === "learning") return all.filter(e => learning(e.word));
+    if (spec.startsWith("b:")) { const b = spec.slice(2); return all.filter(e => e.refs.some(r => (r.book || e.book) === b)); }
+    if (spec.startsWith("lvl:")) return all.filter(e => e.level === spec.slice(4));
+    return all;
+  }
+  const deckName = spec => spec === "saved" ? "Saved words" : spec === "learning" ? "Still learning" : spec.startsWith("b:") ? `<span class="u">${esc(spec.slice(2))}</span>`
+    : spec === "lvl:rare" ? "Rare words" : spec === "lvl:uncommon" ? "Uncommon words" : "All words";
+  const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function pickCards(d, n) {                                    // due cards first, then new ones, then the rest
+    const now = Date.now(), due = d.filter(e => prog[e.word] && prog[e.word].due <= now && !learned(e.word) || (prog[e.word] && prog[e.word].due <= now && prog[e.word].box > 0));
+    const fresh = d.filter(e => !prog[e.word] || (!prog[e.word].right && !prog[e.word].wrong));
+    const seen = new Set(), out = [];
+    for (const e of [...shuffle(due), ...shuffle(fresh), ...shuffle(d)]) { if (!seen.has(e.word)) { seen.add(e.word); out.push(e); } if (out.length >= n) break; }
+    return out;
+  }
+  function phrase(e, blank) {                                   // a short phrase from his book around the word
+    for (const r of e.refs) {
+      const toks = (r.quote || "").replace(/[«»…]/g, " ").split(/\s+/).filter(Boolean);
+      const keys = new Set([e.word, ...(e.forms || []), r.as_written].filter(Boolean).map(w => bare(w)));
+      const i = toks.findIndex(t => keys.has(bare(t.replace(/[،۔؛:!؟?,.()"“”]/g, ""))));
+      if (i < 0) continue;
+      const a = Math.max(0, i - 5), b = Math.min(toks.length, i + 6);
+      const show = toks.slice(a, b).map((t, k) => a + k === i ? (blank ? `<span class="blank">${"ـ".repeat(4)}</span>` : `<b class="hl">${esc(t)}</b>`) : esc(t)).join(" ");
+      return { html: (a > 0 ? "… " : "") + show + (b < toks.length ? " …" : ""), ref: r };
+    }
+    return null;
+  }
+  const speak = e => { try { const u = new SpeechSynthesisUtterance(bare(e.word)); u.lang = "ur-PK"; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} };
+  const pron = e => `<div class="s-rom">${esc(roman(e))}${"speechSynthesis" in window ? ` <button class="s-say" data-say title="Say it">🔊</button>` : ""}</div>`;
+  function bookProgress(name) {
+    const ws = ALL().filter(e => quizable(e) && e.refs.some(r => (r.book || e.book) === name));
+    return { n: ws.length, done: ws.filter(e => learned(e.word)).length, seen: ws.filter(e => prog[e.word]).length };
+  }
+  const bar = (done, n) => `<div class="s-bar" title="${done} of ${n} learned"><i style="width:${n ? Math.round(done / n * 100) : 0}%"></i></div>`;
+
+  const MODES = [
+    ["flash", "Flashcards", "فلیش کارڈ", "See the word, think of the meaning, then turn the card over."],
+    ["mcq", "Which meaning?", "کون سا معنی؟", "Pick the right meaning from four."],
+    ["rev", "Which word?", "کون سا لفظ؟", "See the meaning, pick the word."],
+    ["blank", "In his words", "اُن کے الفاظ میں", "A phrase from his book with the word missing."],
+    ["match", "Match the pairs", "جوڑے ملائیں", "Five words, five meanings, against the clock."],
+    ["hive", "Letter hive", "حروف کا چھتا", "Make words from seven letters."],
+  ];
+  function studyHome() {
+    setTabs("study"); setCtx("");
+    const all = ALL().filter(quizable), st = store.get("rk-streak", { n: 0, last: "" }), today = new Date().toDateString();
+    const nL = all.filter(e => learned(e.word)).length, nLearn = all.filter(e => learning(e.word)).length, due = all.filter(e => prog[e.word] && prog[e.word].box > 0 && prog[e.word].due <= Date.now()).length;
+    let spec = store.get("rk-deck", "all"); if (spec.startsWith("b:") && !deck(spec).length) spec = "all";
+    const books = [...new Set(all.map(bookOf))];
+    const vol = n => (all.find(e => bookOf(e) === n) || {}).vol || 0; books.sort((a, b) => vol(a) - vol(b));
+    view.innerHTML = `<section class="fade study">
+      <h2 class="sec-h">${L("Practice", "مشق")}</h2>
+      <div class="s-stats"><div><b>${nL.toLocaleString()}</b><span>learned</span></div><div><b>${nLearn}</b><span>still learning</span></div>
+        <div><b>${due}</b><span>due today</span></div><div><b>${st.last === today || st.last === new Date(Date.now() - DAY).toDateString() ? st.n : 0}</b><span>day streak</span></div></div>
+      <div class="s-deck"><label for="sdeck">Practise</label><select id="sdeck">
+        ${[["all", "All words"], ["saved", `Saved words (${all.filter(e => marks.has(e.word)).length})`], ["learning", `Still learning (${nLearn})`], ["lvl:uncommon", "Uncommon words"], ["lvl:rare", "Rare words"]].map(([k, l]) => `<option value="${k}" ${k === spec ? "selected" : ""}>${l}</option>`).join("")}
+        <optgroup label="A book">${books.map(b => `<option value="b:${esc(b)}" ${"b:" + b === spec ? "selected" : ""}>${esc(b)}</option>`).join("")}</optgroup></select>
+        <span class="s-count">${deck(spec).length.toLocaleString()} words</span></div>
+      <div class="s-modes">${MODES.map(([k, en, ur, d]) => `<button class="s-mode" data-mode="${k}"><span class="u">${ur}</span><b>${en}</b><span class="d">${d}</span></button>`).join("")}</div>
+      <h3 class="s-h">Your books</h3><div class="s-books">${books.map(b => { const pr = bookProgress(b); return pr.n ? `<button class="s-book" data-go="b=${esc(b)}"><span class="u">${esc(b)}</span>${bar(pr.done, pr.n)}<span class="d">${pr.done} of ${pr.n} learned</span></button>` : ""; }).join("")}</div>
+      <p class="hint">Progress is kept on this phone or computer only.</p></section>`;
+    document.getElementById("sdeck").onchange = ev => { store.set("rk-deck", ev.target.value); studyHome(); };
+    view.onclick = ev => { const m = ev.target.closest("[data-mode]"); if (m) go("#p=" + m.dataset.mode + "|" + encodeURIComponent(store.get("rk-deck", "all"))); };
+  }
+
+  function studyRun(mode, spec) {
+    setTabs("study"); setCtx(`<button class="tab" data-back>← Back</button>`);
+    const d = deck(spec); window.scrollTo(0, 0);
+    const head = (i, n, title) => `<div class="s-top"><span>${title} · ${deckName(spec)}</span><span>${Math.min(i + 1, n)} / ${n}</span></div><div class="s-prog"><i style="width:${n ? i / n * 100 : 0}%"></i></div>`;
+    const done = (score, n, extra = "") => { view.innerHTML = `<section class="fade study s-card s-done"><div class="u big">شاباش</div><p>${score === null ? "" : `${score} of ${n} right. `}Your progress is saved.</p>${extra}
+      <div class="actions"><button class="act primary" data-again>Practise again</button><button class="act" data-go="study">Back to practice</button></div></section>`;
+      view.onclick = ev => { if (ev.target.closest("[data-again]")) studyRun(mode, spec); }; };
+    if (d.length < 4) { view.innerHTML = `<section class="study"><p class="empty">Not enough words here yet. Save some words or pick another book.</p><button class="act" data-go="study">Back to practice</button></section>`; return; }
+    const titles = Object.fromEntries(MODES.map(m => [m[0], m[1]]));
+
+    if (mode === "flash") {
+      const cards = pickCards(d, 12); let i = 0, flipped = false, right = 0;
+      const draw = () => {
+        if (i >= cards.length) return done(null, cards.length);
+        const e = cards[i], ph = phrase(e, false);
+        view.innerHTML = `<section class="fade study">${head(i, cards.length, titles.flash)}
+          <div class="s-card s-flash ${flipped ? "back" : ""}" data-flip><div class="w">${headHTML(e)}</div>${pron(e)}
+            ${flipped ? `<p class="s-mean">${esc(gloss(e))}</p>${urMean(e) ? `<p class="s-ur u">${esc(urMean(e).split(/[،۔]/)[0])}</p>` : ""}${ph ? `<p class="s-ph quote ur">${ph.html}</p>` : ""}` : `<p class="hint">Tap to see the meaning</p>`}</div>
+          ${flipped ? `<div class="s-grade"><button data-g="again">Again</button><button data-g="hard">Hard</button><button data-g="good">Good</button><button data-g="easy">Easy</button></div>` : ""}</section>`;
+      };
+      view.onclick = ev => {
+        if (ev.target.closest("[data-say]")) return speak(cards[i]);
+        const g = ev.target.closest("[data-g]"); if (g) { grade(cards[i].word, g.dataset.g); if (g.dataset.g !== "again") right++; i++; flipped = false; return draw(); }
+        if (ev.target.closest("[data-flip]") && !flipped) { flipped = true; draw(); }
+      };
+      return draw();
+    }
+
+    if (mode === "mcq" || mode === "rev" || mode === "blank") {
+      const pool = mode === "blank" ? d.filter(e => phrase(e, true)) : d;
+      if (pool.length < 4) return done(null, 0, `<p class="hint">No phrases for these words yet.</p>`);
+      const qs = pickCards(pool, 10); let i = 0, score = 0, answered = false;
+      const opts = e => {                                       // three wrong answers, from the same deck when possible, with a different meaning
+        const g = shortGloss(e), others = shuffle(pool.length >= 8 ? pool : ALL().filter(quizable)).filter(x => x.word !== e.word && shortGloss(x) !== g);
+        const pick = []; const seen = new Set([g]); for (const x of others) { if (!seen.has(shortGloss(x))) { seen.add(shortGloss(x)); pick.push(x); } if (pick.length === 3) break; }
+        return shuffle([e, ...pick]);
+      };
+      let cur = null;
+      const draw = () => {
+        if (i >= qs.length) return done(score, qs.length);
+        const e = qs[i]; cur = { e, o: opts(e) }; answered = false;
+        const ph = mode === "blank" ? phrase(e, true) : null;
+        const prompt = mode === "mcq" ? `<div class="w">${headHTML(e)}</div>${pron(e)}<p class="s-q">Which meaning?</p>`
+          : mode === "rev" ? `<p class="s-q">Which word means</p><p class="s-mean big">“${esc(shortGloss(e))}”</p>`
+          : `<p class="s-q">Which word fits?</p><p class="s-ph quote ur">${ph.html}</p><p class="hint">${esc(ph.ref.book || e.book)}, p. ${ph.ref.page}</p>`;
+        view.innerHTML = `<section class="fade study">${head(i, qs.length, titles[mode])}<div class="s-card">${prompt}</div>
+          <div class="s-opts ${mode === "mcq" ? "" : "ur-opts"}">${cur.o.map((x, k) => `<button class="s-opt" data-o="${k}">${mode === "mcq" ? esc(shortGloss(x)) : `<span class="u">${esc(x.word)}</span><span class="r">${esc(roman(x))}</span>`}</button>`).join("")}</div>
+          <div id="sfb"></div></section>`;
+      };
+      view.onclick = ev => {
+        if (ev.target.closest("[data-say]")) return speak(cur.e);
+        if (ev.target.closest("[data-next]")) { i++; return draw(); }
+        const o = ev.target.closest("[data-o]"); if (!o || answered) return; answered = true;
+        const x = cur.o[+o.dataset.o], ok = x.word === cur.e.word; if (ok) score++;
+        grade(cur.e.word, ok ? "good" : "again");
+        view.querySelectorAll("[data-o]").forEach(b => { const y = cur.o[+b.dataset.o]; b.classList.add(y.word === cur.e.word ? "ok" : b === o ? "no" : "dim"); });
+        const e = cur.e, ph = phrase(e, false);
+        document.getElementById("sfb").innerHTML = `<div class="s-card s-fb ${ok ? "ok" : "no"}"><b>${ok ? "Right" : "Not quite"}</b> · <span class="u">${esc(e.word)}</span> <i>${esc(roman(e))}</i>: ${esc(gloss(e))}
+          ${urMean(e) ? `<div class="u s-ur">${esc(urMean(e).split(/[،۔]/)[0])}</div>` : ""}${ph && mode !== "blank" ? `<p class="s-ph quote ur">${ph.html}</p>` : ""}
+          <button class="act primary" data-next>Next →</button></div>`;
+      };
+      return draw();
+    }
+
+    if (mode === "match") {
+      let round = 0, t0 = Date.now(), mistakes = 0, words, sel = null, left;
+      const next = () => {
+        if (round >= 3) return done(null, 0, `<p>Three rounds in ${Math.round((Date.now() - t0) / 1000)} seconds, ${mistakes} mistake${mistakes === 1 ? "" : "s"}.</p>`);
+        words = pickCards(d, 5); left = new Set(words.map(e => e.word)); sel = null; draw();
+      };
+      const draw = () => {
+        const ms = shuffle(words);
+        view.innerHTML = `<section class="fade study">${head(round, 3, titles.match)}<div class="s-match">
+          <div>${words.map(e => `<button class="s-opt u-opt ${left.has(e.word) ? "" : "gone"}" data-w="${esc(e.word)}"><span class="u">${esc(e.word)}</span><span class="r">${esc(roman(e))}</span></button>`).join("")}</div>
+          <div>${ms.map(e => `<button class="s-opt ${left.has(e.word) ? "" : "gone"}" data-m="${esc(e.word)}">${esc(shortGloss(e))}</button>`).join("")}</div></div></section>`;
+      };
+      view.onclick = ev => {
+        const w = ev.target.closest("[data-w]"), m = ev.target.closest("[data-m]");
+        if (w && left.has(w.dataset.w)) { view.querySelectorAll("[data-w]").forEach(b => b.classList.remove("sel")); w.classList.add("sel"); sel = w.dataset.w; }
+        if (m && sel && left.has(m.dataset.m)) {
+          if (m.dataset.m === sel) { grade(sel, "good"); left.delete(sel); view.querySelector(`[data-w="${CSS.escape(sel)}"]`).classList.add("gone"); m.classList.add("gone"); sel = null; if (!left.size) { round++; setTimeout(next, 400); } }
+          else { mistakes++; grade(sel, "again"); m.classList.add("no"); setTimeout(() => m.classList.remove("no"), 500); }
+        }
+      };
+      return next();
+    }
+
+    if (mode === "hive") return hive(d, spec);
+    studyHome();
+  }
+
+  // Letter hive: seven letters, one in the middle that every word must use. Words come from the glossary and
+  // from the words of his books (the passages), so ordinary Urdu words count too; glossary words show their meaning.
+  let vocab = null;
+  function buildVocab() {
+    if (vocab) return vocab;
+    vocab = new Map();                                          // bare word -> glossary entry or true
+    for (const e of RAW) for (const r of e.refs) for (const t of (r.quote || "").split(/[\s،۔؛:!؟?,.()«»"“”…\[\]]+/)) { const k = bare(t); if (k.length >= 3 && /^[ء-ۓ]+$/.test(k) && !vocab.has(k)) vocab.set(k, true); }
+    for (const e of ALL()) if (e.kind !== "muhawara") for (const f of [e.word, ...(e.forms || [])]) { const k = bare(f); if (k.length >= 3 && !/\s/.test(k)) vocab.set(k, e); }
+    return vocab;
+  }
+  function hive(d, spec) {
+    const V = buildVocab(), all = [...V.keys()];
+    let letters, center, answers, tries = 0;
+    do {                                                         // a deck word with 5–7 different letters seeds the hive
+      const seed = shuffle(d).find(e => { const s = new Set(bare(e.word)); return s.size >= 5 && s.size <= 7 && /^[ء-ۓ]+$/.test(bare(e.word)); });
+      if (!seed) break;
+      const set = new Set(bare(seed.word)); while (set.size < 7) set.add("اوینرہمتلکبدس"[Math.floor(Math.random() * 13)]);
+      letters = [...set]; center = shuffle(letters.filter(c => c !== "ا" || letters.length < 2))[0];
+      answers = all.filter(w => w.includes(center) && [...w].every(c => set.has(c)));
+      tries++;
+    } while ((!answers || answers.filter(w => V.get(w) !== true).length < 3 || answers.length < 8) && tries < 40);
+    if (!answers || !answers.length) { view.innerHTML = `<section class="study"><p class="empty">Could not make a hive from these words. Try another set.</p></section>`; return; }
+    const outer = letters.filter(c => c !== center); let word = "", found = [], msg = "";
+    setTabs("study"); setCtx(`<button class="tab" data-back>← Back</button>`);
+    const total = answers.length, gl = answers.filter(w => V.get(w) !== true).length;
+    const draw = () => {
+      view.innerHTML = `<section class="fade study"><div class="s-top"><span>Letter hive · ${deckName(spec)}</span><span>${found.length} / ${total} words</span></div>
+        <div class="s-prog"><i style="width:${found.length / total * 100}%"></i></div>
+        <div class="s-word u">${esc(word) || "&nbsp;"}</div><div class="s-msg">${msg}</div>
+        <div class="hive">${(() => { const h = c => `<button class="hx" data-l="${c}">${c}</button>`;
+          return `<div class="hr">${outer.slice(0, 2).map(h).join("")}</div><div class="hr">${h(outer[2])}<button class="hx mid" data-l="${center}">${center}</button>${h(outer[3])}</div><div class="hr">${outer.slice(4, 6).map(h).join("")}</div>`; })()}</div>
+        <div class="actions"><button class="act" data-del>Delete</button><button class="act" data-shuf>Shuffle</button><button class="act primary" data-enter>Enter</button></div>
+        <p class="hint">Every word must use the middle letter <b class="u">${center}</b>. Letters can be used again. ${gl} glossary word${gl === 1 ? "" : "s"} hidden here.</p>
+        <div class="s-found">${found.map(w => { const e = V.get(w); return `<span class="${e !== true ? "g" : ""}">${esc(w)}</span>`; }).join("")}</div>
+        <button class="act" data-giveup>Show all words</button></section>`;
+    };
+    view.onclick = ev => {
+      const l = ev.target.closest("[data-l]"); if (l) { word += l.dataset.l; msg = ""; return draw(); }
+      if (ev.target.closest("[data-del]")) { word = word.slice(0, -1); return draw(); }
+      if (ev.target.closest("[data-shuf]")) { outer.splice(0, outer.length, ...shuffle(outer)); return draw(); }
+      if (ev.target.closest("[data-giveup]")) { msg = `<div class="s-found all">${answers.map(w => `<span class="${V.get(w) !== true ? "g" : ""} ${found.includes(w) ? "" : "miss"}">${esc(w)}</span>`).join("")}</div>`; return draw(); }
+      if (ev.target.closest("[data-enter]")) {
+        const k = bare(word);
+        if (k.length < 3) msg = "At least three letters.";
+        else if (!k.includes(center)) msg = `Use the middle letter <b class="u">${center}</b>.`;
+        else if (found.includes(k)) msg = "Already found.";
+        else if (!V.has(k)) msg = "Not in the word list.";
+        else { found.push(k); const e = V.get(k);
+          msg = e !== true ? `<div class="s-card s-fb ok"><span class="u">${esc(e.word)}</span> <i>${esc(roman(e))}</i>: ${esc(gloss(e))}</div>` : "A word from his books. Good!";
+          if (e !== true) grade(e.word, "good"); else streakTick(); }
+        word = ""; return draw();
+      }
+    };
+    draw();
+  }
+
   // ---------- routing: #w=word  #q=text  #c=category  #b=book  #l=letter  #books ----------
   function route() {
     view.onclick = null; ctx.onclick = null;
@@ -898,6 +1190,8 @@ onmessage = async ev => { const m = ev.data;
     if (k === "q") { qInput.value = v; return search(v); }
     if (k === "books") return books();
     if (k === "scan") return scanView();
+    if (k === "study") return studyHome();
+    if (k === "p") { const [m, s] = v.split("|"); return studyRun(m, s || "all"); }
     if (k === "c") { const cat = CATS.find(c => c.k === v); if (cat) return list(`${L(cat.en, cat.ur)}`, ALL().filter(cat.f), "c=" + v); }
     if (k === "b") return bookView(v);
     if (k === "k") return bookView("", v);

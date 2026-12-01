@@ -92,6 +92,12 @@ button { font: inherit; color: inherit; }
 .scanbtn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--gold-soft); color: var(--ink);
   border-radius: 12px; padding: 6px 10px; cursor: pointer; font: 13px var(--ui); white-space: nowrap; }
 .scanbtn:hover { border-color: var(--gold); }
+.clearbtn { display: none; width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: var(--gold-soft); color: var(--muted); cursor: pointer; font: 18px/1 var(--ui); place-items: center; }
+.clearbtn.on { display: grid; }
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+bdi { unicode-bidi: isolate; }
+.abc button[disabled] { opacity: .35; cursor: default; }
+.abc button[disabled]:hover { background: var(--card); transform: none; }
 .scan textarea { width: 100%; min-height: 140px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink);
   padding: 10px 14px; font-size: 20px; resize: vertical; }
 .scanrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
@@ -399,11 +405,12 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       <a class="brand" href="#"><h1>لغاتِ روحانی خزائن</h1><p>Words and idioms from the books of the Promised Messiah<sup>as</sup></p></a>
       <div class="tr">
         <div class="ticker"><button class="tick" id="tick" type="button" aria-label="Open this word" hidden></button></div>
-        <button id="theme" class="iconbtn" type="button" aria-label="Switch light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button id="theme" class="iconbtn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
     </div>
     <label class="searchbox"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="search" placeholder="تلاش · Search a word" autocomplete="off">
+      <button type="button" id="qclear" class="clearbtn" aria-label="Clear search" title="Clear search">×</button>
       <button type="button" class="scanbtn" data-go="scan" title="Find words in a passage or screenshot" aria-label="Find words in a passage or screenshot">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 9h10M7 12h10M7 15h6"/></svg><span>Passage</span></button></label>
     <nav class="navrow" id="tabs" aria-label="Sections"></nav>
@@ -418,6 +425,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   <div id="about" hidden></div>
 </footer></div>
 <script src="data.js"></script>
+<script src="data-fixes.js"></script>
 <script>
 (() => {
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -427,7 +435,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   const view = document.getElementById("view"), ctx = document.getElementById("ctx"), tabsEl = document.getElementById("tabs"), qInput = document.getElementById("q");
   const UD = "۰۱۲۳۴۵۶۷۸۹", ud = n => String(n).replace(/\d/g, d => UD[d]);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const bare = s => String(s ?? "").replace(/[ً-ٰٟ]/g, "").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[ھةه]/g, "ہ");
+  const bare = s => String(s ?? "").replace(/[ً-ٰٟ]/g, "").replace(/ي/g,"ی").replace(/ى/g,"ی").replace(/ك/g,"ک").replace(/[ھةهۂۃ]/g, "ہ");  // ۂ/ۃ are heh too: عطیۂ must match عطیہ
   let marks = new Set(store.get("rk-marks", []));
   const LANG = { "عربی":"Arabic","فارسی":"Persian","ہندی":"Hindi","سنسکرت":"Sanskrit","انگریزی":"English","ترکی":"Turkish" };
   const langOf = e => (e.udb && LANG[e.udb.lang]) || (e.platts && e.platts.origin) || (e.rekhta && e.rekhta.origin) || "";
@@ -519,7 +527,11 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     const pool = all.filter(e => showcase(e) && e.refs[0].newlib_status === "verified");
     const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
     const w = pool.length ? pool[day % pool.length] : all[0];
-    const letters = [...new Set(all.map(e => bare(e.word)[0]).filter(c => c && /[ء-ۿ]/.test(c)))].sort((a, b) => ABC.indexOf(a) - ABC.indexOf(b) || a.localeCompare(b, "ur"));
+    // The whole Urdu alphabet in order (آ … ے), so a letter with no words
+    // yet (e.g. ڑ) still appears, disabled, instead of vanishing — and ز
+    // always comes before ژ.
+    const have = new Set(all.map(e => bare(e.word)[0]).filter(c => c && /[ء-ۿ]/.test(c)));
+    const letters = ABC.filter(c => c && /[ء-ۿ]/.test(c));
     view.innerHTML = !w ? `<p class="empty">The word list could not load.</p>` : `
       <section class="wotd-wrap fade"><div class="wotd" id="wotd" role="button" tabindex="0" aria-label="Open the word of the day">
         <div class="lbl"><span class="lat">Word of the day</span><span class="u">آج کا لفظ</span></div>
@@ -534,7 +546,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
         ${CATS.filter(c => !c.hidden && (!c.editorOnly || editor)).map(c => `<button class="tile" style="--accent:${c.accent}" data-go="c=${c.k}"><span class="t-ur">${c.ur}</span><span class="t-en">${c.en}${c.beta ? ' <span class="beta">Beta</span>' : ""}</span><span class="t-n">${all.filter(c.f).length.toLocaleString()} entries</span></button>`).join("")}
       </div></section>
       <section class="fade"><h2 class="sec-h">${L("Browse by letter", "حروفِ تہجی")}</h2>
-        <div class="abc">${letters.map(l => `<button data-go="l=${esc(l)}" aria-label="Words starting with ${esc(l)}">${esc(l)}</button>`).join("")}</div></section>`;
+        <div class="abc">${letters.map(l => have.has(l) ? `<button data-go="l=${esc(l)}" aria-label="Words starting with ${esc(l)}">${esc(l)}</button>` : `<button disabled aria-label="No words starting with ${esc(l)} yet" title="No words yet">${esc(l)}</button>`).join("")}</div></section>`;
     const qd = document.getElementById("qotd"); if (qd) quoteOfDay(qd);
     const card = document.getElementById("wotd"); if (!card) return;
     card.onclick = () => go("#w=" + encodeURIComponent(w.word));
@@ -546,20 +558,33 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     }
   }
 
+  // Book parts in Ruhani Khazain order: parse the part number from the Urdu
+  // ordinal (حصہ اول/دوم/سوم/چہارم…) or an English "Part IV", not the order
+  // words happen to appear in the data (which put Part IV before Part III).
+  const UR_ORD = { "اول": 1, "دوم": 2, "سوم": 3, "چہارم": 4, "پنجم": 5, "ششم": 6, "ہفتم": 7, "ہشتم": 8, "نہم": 9, "دہم": 10 };
+  const ROMAN_V = { I: 1, V: 5, X: 10, L: 50 };
+  function partNum(name) {
+    const m = plain(String(name || "")).match(/حصہ\s*([^\s،,]+)/);
+    if (m && UR_ORD[m[1]] != null) return UR_ORD[m[1]];
+    const r = String(name || "").match(/Part\s+([IVXL]+)/i);
+    if (r) { let n = 0, prev = 0; for (const ch of [...r[1].toUpperCase()].reverse()) { const v = ROMAN_V[ch] || 0; n += v < prev ? -v : v; prev = Math.max(prev, v); } return n; }
+    const d = String(name || "").match(/(\d+)/); return d ? +d[1] : 0;
+  }
+
   // ---------- books: pick a volume, then a book ----------
   function books(vol) {
     setTabs("books"); setCtx("");
     const all = ALL();
     const by = all.reduce((m, e) => { for (const bk of new Set(e.refs.map(r => (r.vol || e.vol) + "|" + (r.book || e.book)))) { const [vl, nm] = [+bk.split("|")[0], bk.slice(bk.indexOf("|") + 1)];
       const v = m.get(bk) || { vol: vl, book: nm, n: 0 }; v.n++; m.set(bk, v); } return m; }, new Map());
-    const list = [...by.values()].sort((a, b) => a.vol - b.vol);
+    const list = [...by.values()].sort((a, b) => a.vol - b.vol || partNum(a.book) - partNum(b.book) || a.book.localeCompare(b.book, "ur"));
     const vols = [...new Set(list.map(b => b.vol))];
     vol = vol || store.get("rk-vol", vols[0]); if (!vols.includes(vol)) vol = vols[0];
     view.innerHTML = `<section class="fade"><h2 class="sec-h">${L("Ruhani Khazain volume", "روحانی خزائن جلد")}</h2>
       <div class="vols">${vols.map(v => `<button class="vol" data-vol="${v}" aria-pressed="${v === vol}">${v}</button>`).join("")}</div>
       <div class="blist">${list.filter(b => b.vol === vol).map(b => { const d = docFor(b.book)[0];
         return `<button class="bk" data-go="b=${esc(b.book)}"><span class="n">${d ? `<span class="bkn">${esc(d.title)}</span>` : ""}${b.n.toLocaleString()} word${b.n > 1 ? "s" : ""}</span><span class="nm">${esc(b.book)}</span>${(() => { const pr = bookProgress(b.book); return pr.done ? bar(pr.done, pr.n) : ""; })()}</button>`; }).join("")}
-        ${(BOOKS || []).filter(d => d.vol === vol && !d.gloss_book).map(d => `<button class="bk" data-go="k=${d.n}"><span class="n"><span class="bkn">${esc(d.title)}</span>words coming</span><span class="nm">${esc(d.title_ur)}</span></button>`).join("")}</div></section>`;
+        ${(BOOKS || []).filter(d => d.vol === vol && !d.gloss_book).sort((a, b) => partNum(a.title_ur) - partNum(b.title_ur) || a.title.localeCompare(b.title)).map(d => `<button class="bk" data-go="k=${d.n}"><span class="n"><span class="bkn">${esc(d.title)}</span>words coming</span><span class="nm">${esc(d.title_ur)}</span></button>`).join("")}</div></section>`;
     if (!BOOKS) loadBooks().then(() => { if (location.hash.startsWith("#books") || !location.hash) books(vol); });
     view.onclick = ev => { const t = ev.target.closest("[data-vol]"); if (t) { store.set("rk-vol", +t.dataset.vol); books(+t.dataset.vol); } };
   }
@@ -655,8 +680,8 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
     const words = nm ? ALL().filter(e => e.refs.some(r => (r.book || e.book) === nm)) : [];
     if (!parts.length && name) return list(`<span class="u">${esc(name)}</span>`, words, "books");
     // the dictionary comes first: the book's difficult words sit inside the top card
-    const top = words.length ? `<button class="bwords top" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words from this book</span><span class="u">مشکل الفاظ</span> →</button>`
-        + (() => { const pr = bookProgress(nm); return pr.n ? `<div class="s-bk">${bar(pr.done, pr.n)}<span>${pr.done} of ${pr.n} learned</span><button class="act" data-go="${esc("p=flash|b:" + nm)}">Practise this book</button></div>` : ""; })()
+    const top = words.length ? `<button class="bwords top" data-go="bw=${esc(nm)}"><span title="Every glossary word and idiom from this book, including words still being checked">${words.length.toLocaleString()} difficult words from this book</span><span class="u">مشکل الفاظ</span> →</button>`
+        + (() => { const pr = bookProgress(nm); return pr.n ? `<div class="s-bk">${bar(pr.done, pr.n)}<span title="Words with a checked meaning that can be practised — idioms and words still being checked are not counted here">${pr.done} of ${pr.n} learned</span><button class="act" data-go="${esc("p=flash|b:" + nm)}">Practise this book</button></div><p class="hint">The ${words.length.toLocaleString()} words above count every glossary word and idiom from this book. The practice count (${pr.n.toLocaleString()}) counts only words with a checked meaning that can be practised — idioms and words still being checked are not in it.</p>` : ""; })()
       : `<p class="hint">Words from this book are being added.</p>`;
     view.innerHTML = `<section class="fade book">${parts.map((b, i) => partHTML(b, parts.length > 1, i ? "" : top)).join("")}
       ${words.length ? `<button class="bwords" data-go="bw=${esc(nm)}"><span>${words.length.toLocaleString()} difficult words and idioms from this book</span><span class="u">مشکل الفاظ</span> →</button>` : ""}
@@ -676,7 +701,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   // ---------- lists ----------
   const PAGE = 60;
   function list(title, items, tab) {
-    let shown = PAGE, level = store.get("rk-level", "all"), order = store.get("rk-saved-order", "recent");
+    let shown = PAGE, level = store.get("rk-level:" + (tab || "search"), "all"), order = store.get("rk-saved-order", "recent");  // filters are scoped per view, so "Rare today" on Search does not follow you to Idioms
     const saved = tab === "c=marks";
     setTabs(tab || "");
     const ctrl = () => setCtx(`<button class="tab" data-back>← Back</button>
@@ -694,7 +719,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       return s;
     };
     const row = e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || "")}</span>
-          <span class="m">${tab === "c=his" && !e.self_def ? "<span class='beta' style='margin:0 6px 0 0'>Beta</span>" : ""}${esc(roman(e))}${roman(e) ? " · " : ""}<span class="u" style="font-size:14px">${esc(e.refs[0].book)}</span>, p. ${e.refs[0].page}${e.kind === "muhawara" ? " · idiom" : ""}${editor && e.status !== "sourced" ? " · needs review" : ""}</span></span>
+          <span class="m">${tab === "c=his" && !e.self_def ? "<span class='beta' style='margin:0 6px 0 0'>Beta</span>" : ""}${roman(e) ? `<bdi>${esc(roman(e))}</bdi> · ` : ""}<bdi><span class="u" style="font-size:14px">${esc(e.refs[0].book)}</span></bdi>, <bdi dir="ltr">p. ${e.refs[0].page}</bdi>${e.kind === "muhawara" ? " · idiom" : ""}${editor && e.status !== "sourced" ? " · needs review" : ""}</span></span>
           <span class="w">${headHTML(e, false)}</span></button>`;
     const draw = () => {
       ctrl();
@@ -710,7 +735,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
         ${its.length > shown ? `<button class="more" data-more>Show more</button>` : ""}</section>`;
     };
     ctx.onclick = ev => {
-      const t = ev.target.closest("[data-level]"); if (t) { level = t.dataset.level; store.set("rk-level", level); shown = PAGE; draw(); }
+      const t = ev.target.closest("[data-level]"); if (t) { level = t.dataset.level; store.set("rk-level:" + (tab || "search"), level); shown = PAGE; draw(); }
     };
     view.onclick = ev => {
       if (ev.target.closest("[data-more]")) { shown += PAGE; draw(); }
@@ -760,7 +785,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
           ${en && en.text && !ph ? `<div class="blk"><h3>${L("English meaning", "")}</h3><p class="mean-en">${esc(en.text)}${en.pos ? ` <span class="pos">(${esc(en.pos)})</span>` : ""}</p><div class="src">${enSrc}</div></div>` : ""}
           <div class="blk"><h3>${L("In his books", "کتب میں استعمال")}</h3>
             ${e.refs.map(r => `<div class="ref"><p class="quote ur">«${highlight(r.quote, e.word, (e.forms || []).concat(r.as_written ? [r.as_written] : []))}»</p>
-              <div class="cite"><span class="ur"><button class="blink" data-go="b=${esc(r.book || e.book)}">${esc(r.book || e.book)}</button>، روحانی خزائن جلد ${ud(r.vol || e.vol)}، صفحہ ${ud(r.page)}</span><span>${refLink(r)}</span></div></div>`).join("")}
+              <div class="cite"><span class="ur"><bdi><button class="blink" data-go="b=${esc(r.book || e.book)}">${esc(r.book || e.book)}</button></bdi>، روحانی خزائن جلد ${ud(r.vol || e.vol)}، صفحہ ${ud(r.page)}</span><bdi dir="ltr">${refLink(r)}</bdi></div></div>`).join("")}
             ${e.occurrences > e.refs.length ? `<div class="src">Used ${e.occurrences} times in his books.</div>` : ""}</div>
           ${editor && (e.flags || []).length ? `<div class="blk"><h3>${L("Still to check", "")}</h3><ul class="flags">${e.flags.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>` : ""}
         </div></article>`;
@@ -791,11 +816,13 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   const tpool = (() => { const p = RAW.filter(e => showcase(e) && roman(e)); let s = 7;
     for (let i = p.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; })();
   let tword = null;
+  // cut a gloss at a word boundary, never mid-word, and mark the cut
+  const trunc = (s, n) => s.length <= n ? s : (s.slice(0, s.lastIndexOf(" ", n) > 12 ? s.lastIndexOf(" ", n) : n).trimEnd() + "…");
   function showTick(animate) {
     if (!tpool.length) return;
     const slot = Math.floor(Date.now() / 3e5);                     // five-minute slots
     const e = tpool[slot % tpool.length]; if (e === tword) return; tword = e;
-    const paint = () => { tick.innerHTML = `<span class="tw">${headHTML(e, false)}</span><span class="tm">${esc(roman(e))} · ${esc(gloss(e).slice(0, 38))}</span>`;
+    const paint = () => { tick.innerHTML = `<span class="tw">${headHTML(e, false)}</span><span class="tm">${esc(roman(e))} · ${esc(trunc(gloss(e), 38))}</span>`;
       tick.hidden = false; tick.classList.remove("out"); if (animate) { tick.classList.add("in"); setTimeout(() => tick.classList.remove("in"), 600); } };
     if (animate && !tick.hidden) { tick.classList.add("out"); setTimeout(paint, 450); } else paint();
   }
@@ -805,7 +832,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   // ---------- about ----------
   const aboutBtn = document.getElementById("aboutbtn"), aboutEl = document.getElementById("about");
   function drawAbout() {
-    const all = RAW, n = f => all.filter(f).length;
+    const all = ALL(), n = f => all.filter(f).length;  // same public dataset as Explore: the raw 89 idioms include 1 hidden entry + 6 with no meaning yet
     aboutEl.innerHTML = `<div class="about"><p style="margin-top:0">A glossary of difficult words, period words and idioms in Ruhani Khazain, each shown with its meaning and the places it is used, linked to the Al Islam library.</p>
       <dl><dt>Words and idioms</dt><dd>${n(hasMeaning).toLocaleString()}</dd><dt>Idioms</dt><dd>${n(e => e.kind === "muhawara")}</dd>
       <dt>Words he explained himself</dt><dd>${n(e => e.self_def || e.self_def_auto)}</dd><dt>References checked page by page</dt><dd>${n(e => e.refs[0].newlib_status === "verified").toLocaleString()}</dd></dl>
@@ -950,7 +977,7 @@ onmessage = async ev => { const m = ev.data;
       say((hits.length ? `${hits.length} word${hits.length > 1 ? "s" : ""} from the glossary found.` : "No glossary words found in this passage.")
         + (fromImage ? " Text read from images can contain mistakes: correct it in the box above and tap Find again." : ""));
       box.innerHTML = hits.length ? `<div class="rows" style="margin-top:16px">${hits.map(e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || urMean(e) || "")}</span>
-        <span class="m">${esc(roman(e))}${e.kind === "muhawara" ? " · idiom" : ""}</span></span><span class="w">${headHTML(e, false)}</span></button>`).join("")}</div>` : "";
+        <span class="m">${roman(e) ? `<bdi>${esc(roman(e))}</bdi>` : ""}${e.kind === "muhawara" ? " · idiom" : ""}</span></span><span class="w">${headHTML(e, false)}</span></button>`).join("")}</div>` : "";
     };
     const ta = document.getElementById("ptext");
     ta.oninput = () => { lastScan.text = ta.value; };
@@ -1080,7 +1107,7 @@ onmessage = async ev => { const m = ev.data;
     quizIndex();
     const s = stats(), got = new Set(store.get("rk-awards", [])), { r, next } = rankOf(s.nL);
     let spec = store.get("rk-deck", "all"); if (spec.startsWith("b:") && !deck(spec).length) spec = "all";
-    const books = [...BYBOOK.keys()], vol = n => (BYBOOK.get(n)[0] || {}).vol || 0; books.sort((a, b) => vol(a) - vol(b));
+    const books = [...BYBOOK.keys()], vol = n => (BYBOOK.get(n)[0] || {}).vol || 0; books.sort((a, b) => vol(a) - vol(b) || partNum(a) - partNum(b));
     view.innerHTML = `<section class="fade study">
       <div class="s-rank"><div class="u big">${r[1]}</div><div><b>${r[2]}</b><span>${next ? `${s.nL} of ${next[0]} words to ${next[2]}` : `${s.nL} words learned`}</span>${bar(next ? s.nL - r[0] : 1, next ? next[0] - r[0] : 1)}</div></div>
       <div class="s-stats"><div><b>${s.nL.toLocaleString()}</b><span>learned</span></div><button data-go="p=flash|learning"><b>${s.nLearn}</b><span>still learning</span></button>
@@ -1273,11 +1300,13 @@ onmessage = async ev => { const m = ev.data;
   // ---------- routing: #w=word  #q=text  #c=category  #b=book  #l=letter  #books ----------
   function route() {
     view.onclick = null; ctx.onclick = null;
+    aboutEl.hidden = true;   // the footer "About this glossary" never stays open across a navigation
     const h = decodeURIComponent(location.hash.slice(1)), i = h.indexOf("="), k = i < 0 ? h : h.slice(0, i), v = i < 0 ? "" : h.slice(i + 1);
+    if (k !== "q") qInput.value = ""; syncClear();
     if (k === "w" && byWord.has(v)) { const e = byWord.get(v);   // hidden = checked and found to be the wrong word: not shown to the public
       if (e.status === "hidden" && !editor) { setTabs(""); setCtx(`<button class="tab" data-back>← Back</button>`); view.innerHTML = `<p class="empty">This word has been taken out of the glossary after checking.</p>`; return; }
       return wordView(e); }
-    if (k === "q") { qInput.value = v; return search(v); }
+    if (k === "q") { qInput.value = v; syncClear(); return search(v); }
     if (k === "books") return books();
     if (k === "scan") return scanView();
     if (k === "study") return studyHome();
@@ -1296,14 +1325,37 @@ onmessage = async ev => { const m = ev.data;
     const h = t.dataset.go; const i = h.indexOf("=");
     go(i < 0 ? "#" + h : "#" + h.slice(0, i + 1) + encodeURIComponent(h.slice(i + 1)));
   });
-  let timer; qInput.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => {
-    const v = qInput.value.trim(); history.replaceState(null, "", v ? "#q=" + encodeURIComponent(v) : location.pathname); view.onclick = null; ctx.onclick = null; search(v); }, 180); });
+  // One search model: typing searches live (debounced 180 ms) and the URL
+  // hash always matches what is on screen; Enter searches at once; the ×
+  // button clears the search and goes back Home. The × is an explicit
+  // button, so it stays visible whenever there is text, focused or not.
+  const qclear = document.getElementById("qclear");
+  let timer;
+  function syncClear() { const has = qInput.value.trim().length > 0; qclear.hidden = !has; qclear.classList.toggle("on", has); }
+  function doSearch(now) {
+    clearTimeout(timer);
+    const run = () => { const v = qInput.value.trim();
+      if (v) history.replaceState(null, "", "#q=" + encodeURIComponent(v));
+      else history.replaceState(null, "", location.pathname);
+      view.onclick = null; ctx.onclick = null; syncClear(); search(v); };
+    if (now) run(); else timer = setTimeout(run, 180);
+  }
+  qInput.addEventListener("input", () => doSearch(false));
+  qInput.addEventListener("search", () => doSearch(true));   // native clear, where the browser shows one
+  qInput.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); doSearch(true); } });
+  qclear.addEventListener("click", () => { qInput.value = ""; syncClear(); go(""); qInput.focus(); });
+  syncClear();
 
   const root = document.documentElement, th = store.get("rk-theme", null); if (th) root.dataset.theme = th;
-  document.getElementById("theme").onclick = () => {
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark"; store.set("rk-theme", root.dataset.theme);
-  };
+  const themeBtn = document.getElementById("theme");
+  const MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  const SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  function updateThemeIcon() { const dark = isDark(); themeBtn.innerHTML = dark ? SUN : MOON;
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    themeBtn.title = dark ? "Switch to light mode" : "Switch to dark mode"; }
+  themeBtn.onclick = () => { root.dataset.theme = isDark() ? "light" : "dark"; store.set("rk-theme", root.dataset.theme); updateThemeIcon(); };
+  updateThemeIcon();
   route();
 })();
 </script>

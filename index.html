@@ -125,12 +125,13 @@ h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient
 /* ---------- word of the day ---------- */
 .wotd-wrap { perspective: 1200px; }
 .wotd { position: relative; border-radius: 24px; padding: 22px 28px; background: linear-gradient(145deg, var(--card), var(--gold-soft));
-  border: 1px solid var(--gold); box-shadow: var(--lift); transform-style: preserve-3d; transition: transform .25s ease; cursor: pointer; overflow: hidden; }
-.wotd::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 20%), rgba(230,199,122,.28), transparent 40%); pointer-events: none; }
+  border: 1px solid var(--gold); box-shadow: var(--lift); transition: transform .25s ease; cursor: pointer; overflow: hidden; }
+.wotd::before { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 20%), rgba(230,199,122,.28), transparent 40%); pointer-events: none; }
+.wotd > * { position: relative; z-index: 1; }
 .wotd .lbl { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; color: var(--gold); }
 .wotd .lbl .lat { font: 600 12px var(--ui); letter-spacing: .14em; text-transform: uppercase; }
 .wotd .lbl .u { font-size: 20px; line-height: 1.6; }
-.wotd .w { font: 78px/1.7 var(--ur); direction: rtl; text-align: center; margin: 2px 0 0; transform: translateZ(40px); }
+.wotd .w { font: 78px/1.7 var(--ur); direction: rtl; text-align: center; margin: 2px 0 0; }
 .wotd .rom { text-align: center; font-style: italic; color: var(--muted); margin-top: -10px; }
 .wotd .gl { text-align: center; font-size: 22px; margin: 10px auto 0; max-width: 40ch; }
 .wotd .urm { text-align: center; direction: rtl; font: 22px/2.1 var(--ur); color: var(--link); margin-top: 4px; }
@@ -203,8 +204,8 @@ h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient
   border-radius: 14px; padding: 8px 16px; cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s; text-align: left; }
 .row:hover { border-color: var(--gold); transform: translateX(-3px); box-shadow: var(--shadow); }
 .row .g { min-width: 0; }
-.row .e { font-size: 15px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row .m { font: 12px var(--ui); color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .e { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
+.row .m { font: 12px var(--ui); color: var(--muted); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
 .row .w { font: 30px/1.8 var(--ur); direction: rtl; }
 .more { display: block; margin: 16px auto 0; border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 8px 18px; cursor: pointer; font: 14px var(--ui); }
 .empty { text-align: center; color: var(--muted); padding: 40px 0; font: 15px var(--ui); }
@@ -241,7 +242,8 @@ h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient
 .quote b.hl { font-weight: 800; color: var(--ink); -webkit-text-stroke: .35px currentColor; text-decoration: underline 2px var(--gold); text-underline-offset: .55em; }
 .ref { padding: 10px 0; border-top: 1px dashed var(--line); }
 .ref:first-of-type { border-top: 0; }
-.cite { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.cite { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.cite-link { display: block; }
 .cite .ur { font-size: 17px; color: var(--muted); line-height: 2; }
 .ok-mark { color: var(--ok); font: 13px var(--ui); }
 .beta { display: inline-block; vertical-align: middle; font: 700 10px/1 var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 99px; padding: 3px 7px; margin: 0 6px; }
@@ -261,8 +263,8 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
 .about dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; margin: 0 0 10px; font-variant-numeric: tabular-nums; }
 .about dd { margin: 0; text-align: right; color: var(--ink); }
 
-.fade { animation: fade .3s ease both; }
-@keyframes fade { from { opacity: .001; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade { animation: fade .15s ease-out both; }
+@keyframes fade { from { opacity: .25; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .wotd { transform: none !important; } }
 @media (max-width: 640px) {
   .brand h1 { font-size: 34px; } .brand p { font-size: 12px; }
@@ -270,7 +272,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   .ticker { flex: 1; max-width: none; min-width: 0; } .tr .iconbtn { flex: none; }
   .wotd .w, .whead .word { font-size: 60px; } .wbody, .whead { padding-left: 18px; padding-right: 18px; }
   .tick .tw { font-size: 20px; } .tab { padding: 4px 11px; font-size: 13px; white-space: nowrap; }
-  #tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } #tabs::-webkit-scrollbar { display: none; }
+  #tabs { flex-wrap: wrap; overflow-x: visible; padding-bottom: 2px; }
   /* compact phone header and word card, so the quote of the day shows on the first screen */
   .band { padding-block: calc(10px + env(safe-area-inset-top, 0px)) 16px; }
   .brand h1 { font-size: 28px; line-height: 1.55; } .brand p { margin-top: -4px; font-size: 11px; }
@@ -287,7 +289,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
   .wotd .go { margin-top: 4px; font-size: 13px; }
   main { padding-block: 14px 24px; } section + section { margin-top: 18px; }
   .tick { display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; } .tick .tw { flex: none; } .tick .tm { flex: 1; min-width: 0; text-align: left; }
-  .wotd .gl { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+  .wotd .gl { display: block; overflow: visible; line-height: 1.45; }
   .qotd .qt { padding: 12px 14px; } .qotd .qur { font-size: 19px; line-height: 2.1; } .qotd .qen { font-size: 15px; }
 }
 
@@ -537,7 +539,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
         <div class="lbl"><span class="lat">Word of the day</span><span class="u">آج کا لفظ</span></div>
         <p class="w">${headHTML(w)}</p>
         ${roman(w) ? `<div class="rom">${esc(roman(w))}</div>` : ""}
-        <p class="gl">${esc(gloss(w))}</p>
+        <p class="gl">${esc(trunc(gloss(w), 80))}</p>
         ${urMean(w) ? `<div class="urm">${esc(urMean(w).split(/[،۔]/)[0])}</div>` : ""}
         <span class="go">Open the word →</span>
       </div></section>
@@ -718,7 +720,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
       if (order === "abc") s.sort(abc);
       return s;
     };
-    const row = e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || "")}</span>
+    const row = e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(trunc(gloss(e) || "", 90))}</span>
           <span class="m">${tab === "c=his" && !e.self_def ? "<span class='beta' style='margin:0 6px 0 0'>Beta</span>" : ""}${roman(e) ? `<bdi>${esc(roman(e))}</bdi> · ` : ""}<bdi><span class="u" style="font-size:14px">${esc(e.refs[0].book)}</span></bdi>, <bdi dir="ltr">p. ${e.refs[0].page}</bdi>${e.kind === "muhawara" ? " · idiom" : ""}${editor && e.status !== "sourced" ? " · needs review" : ""}</span></span>
           <span class="w">${headHTML(e, false)}</span></button>`;
     const draw = () => {
@@ -785,7 +787,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
           ${en && en.text && !ph ? `<div class="blk"><h3>${L("English meaning", "")}</h3><p class="mean-en">${esc(en.text)}${en.pos ? ` <span class="pos">(${esc(en.pos)})</span>` : ""}</p><div class="src">${enSrc}</div></div>` : ""}
           <div class="blk"><h3>${L("In his books", "کتب میں استعمال")}</h3>
             ${e.refs.map(r => `<div class="ref"><p class="quote ur">«${highlight(r.quote, e.word, (e.forms || []).concat(r.as_written ? [r.as_written] : []))}»</p>
-              <div class="cite"><span class="ur"><bdi><button class="blink" data-go="b=${esc(r.book || e.book)}">${esc(r.book || e.book)}</button></bdi>، روحانی خزائن جلد ${ud(r.vol || e.vol)}، صفحہ ${ud(r.page)}</span><bdi dir="ltr">${refLink(r)}</bdi></div></div>`).join("")}
+              <div class="cite"><span class="ur"><bdi><button class="blink" data-go="b=${esc(r.book || e.book)}">${esc(r.book || e.book)}</button></bdi>، روحانی خزائن جلد ${ud(r.vol || e.vol)}، صفحہ ${ud(r.page)}</span><bdi dir="ltr" class="cite-link">${refLink(r)}</bdi></div></div>`).join("")}
             ${e.occurrences > e.refs.length ? `<div class="src">Used ${e.occurrences} times in his books.</div>` : ""}</div>
           ${editor && (e.flags || []).length ? `<div class="blk"><h3>${L("Still to check", "")}</h3><ul class="flags">${e.flags.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>` : ""}
         </div></article>`;
@@ -976,7 +978,7 @@ onmessage = async ev => { const m = ev.data;
       const hits = findIn(text, fromImage ? 4 : 2), box = document.getElementById("pres");
       say((hits.length ? `${hits.length} word${hits.length > 1 ? "s" : ""} from the glossary found.` : "No glossary words found in this passage.")
         + (fromImage ? " Text read from images can contain mistakes: correct it in the box above and tap Find again." : ""));
-      box.innerHTML = hits.length ? `<div class="rows" style="margin-top:16px">${hits.map(e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(gloss(e) || urMean(e) || "")}</span>
+      box.innerHTML = hits.length ? `<div class="rows" style="margin-top:16px">${hits.map(e => `<button class="row" data-go="w=${esc(e.word)}"><span class="g"><span class="e">${esc(trunc(gloss(e) || urMean(e) || "", 90))}</span>
         <span class="m">${roman(e) ? `<bdi>${esc(roman(e))}</bdi>` : ""}${e.kind === "muhawara" ? " · idiom" : ""}</span></span><span class="w">${headHTML(e, false)}</span></button>`).join("")}</div>` : "";
     };
     const ta = document.getElementById("ptext");

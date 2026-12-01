@@ -61,14 +61,14 @@ button { font: inherit; color: inherit; }
 /* ---------- header band ---------- */
 .band { position: relative; color: var(--band-ink); padding-block: calc(20px + env(safe-area-inset-top, 0px)) 26px;
   background:
-    radial-gradient(circle at 20% 0%, rgba(230,199,122,.10), transparent 45%),
+    radial-gradient(circle at 20% 0%, rgba(230,199,122,.07), transparent 45%),
     repeating-conic-gradient(from 45deg at 50% 50%, rgba(255,255,255,.035) 0 25%, transparent 0 50%) 0 0 / 34px 34px,
     linear-gradient(160deg, #13645a, #0e4a43); }
 .band::after { content: ""; position: absolute; inset: auto 0 0; height: 6px; background: repeating-linear-gradient(90deg, #c39a3e 0 18px, transparent 18px 24px); opacity: .7; }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .brand { text-decoration: none; color: inherit; min-width: 0; }
 .brand h1 { margin: 0; font: 46px/1.8 "RKTitle", var(--ur); color: #f6ecd1; text-shadow: 0 2px 6px rgba(0,0,0,.45), 0 1px 0 rgba(0,0,0,.3); }
-.brand p { margin: -6px 0 0; font: 13px var(--ui); opacity: .95; color: #f4ead2; }
+.brand p { margin: -6px 0 0; font: 13px var(--ui); opacity: .95; color: #fffdf7; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
 .tr { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .iconbtn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08);
   color: var(--band-ink); cursor: pointer; display: grid; place-items: center; font-size: 16px; transition: background .2s; }
@@ -80,7 +80,7 @@ button { font: inherit; color: inherit; }
   background: linear-gradient(160deg, rgba(0,0,0,.28), rgba(0,0,0,.14)); color: var(--band-ink); cursor: pointer;
   box-shadow: 0 6px 18px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.18); transform-origin: 50% 50%; backface-visibility: hidden; }
 .tick .tw { font: 24px/1.9 var(--ur); color: #f6ecd1; display: block; direction: rtl; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
-.tick .tm { font: 12px/1.3 var(--ui); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f4ead2; }
+.tick .tm { font: 12px/1.3 var(--ui); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fffdf7; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
 .tick.out { animation: flipOut .45s ease-in forwards; }
 .tick.in { animation: flipIn .55s ease-out; }
 @keyframes flipOut { to { transform: rotateX(90deg); opacity: 0; } }
@@ -109,6 +109,7 @@ bdi { unicode-bidi: isolate; }
 .tab { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: var(--band-ink); border-radius: 99px;
   padding: 5px 14px; cursor: pointer; font: 14px var(--ui); display: inline-flex; gap: 6px; align-items: center; }
 .tab:hover { background: rgba(255,255,255,.16); }
+.tab:not([aria-current="page"]):not([aria-pressed="true"]) { text-shadow: 0 1px 3px rgba(0,0,0,.5); }
 .tab[aria-current="page"], .tab[aria-pressed="true"] { background: #e6c77a; color: #0e4a43; border-color: #e6c77a; }
 .tab .u { font-size: 16px; line-height: 1.6; }
 #ctx:empty { display: none; }
@@ -128,13 +129,14 @@ h2.sec-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient
   border: 1px solid var(--gold); box-shadow: var(--lift); transition: transform .25s ease; cursor: pointer; overflow: hidden; }
 .wotd::before { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 20%), rgba(230,199,122,.28), transparent 40%); pointer-events: none; }
 .wotd > * { position: relative; z-index: 1; }
-.wotd .lbl { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; color: var(--gold); }
+.wotd .lbl { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; color: var(--ink); }
 .wotd .lbl .lat { font: 600 12px var(--ui); letter-spacing: .14em; text-transform: uppercase; }
 .wotd .lbl .u { font-size: 20px; line-height: 1.6; }
 .wotd .w { font: 78px/1.7 var(--ur); direction: rtl; text-align: center; margin: 2px 0 0; }
-.wotd .rom { text-align: center; font-style: italic; color: var(--muted); margin-top: -10px; }
+.wotd .vow { color: var(--ink); }
+.wotd .rom { text-align: center; font-style: italic; color: var(--ink); margin-top: -10px; }
 .wotd .gl { text-align: center; font-size: 22px; margin: 10px auto 0; max-width: 40ch; }
-.wotd .urm { text-align: center; direction: rtl; font: 22px/2.1 var(--ur); color: var(--link); margin-top: 4px; }
+.wotd .urm { text-align: center; direction: rtl; font: 22px/2.1 var(--ur); color: var(--ok); margin-top: 4px; }
 .wotd .q { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font: 18px/2.2 var(--ur); direction: rtl; text-align: right; color: var(--muted); }
 .wotd .go { display: inline-block; margin-top: 8px; font: 600 14px var(--ui); color: var(--link); }
 
@@ -375,7 +377,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
 .splash .v span { display: block; }
 .splash .c { font: 15px/2 var(--ur); direction: rtl; color: #f0d38c; margin-top: 8px; }
 .splash .w .u { letter-spacing: 0; font-size: 16px; text-transform: none; }
-.splash .w { font: 600 12px var(--ui); letter-spacing: .3em; text-transform: uppercase; color: #f0d38c; margin-top: 22px; }
+.splash .w { font: 600 12px var(--ui); letter-spacing: .3em; text-transform: uppercase; color: #fffdf7; text-shadow: 0 1px 3px rgba(0,0,0,.5); margin-top: 22px; }
 @keyframes spIn { from { filter: blur(14px); opacity: 0; transform: scale(1.04); } to { filter: none; opacity: 1; transform: none; } }
 @keyframes spOut { to { filter: blur(12px); opacity: 0; visibility: hidden; } }
 @media (max-width: 640px) { .splash .t { font-size: 40px; } .splash .v { font-size: 24px; } .splash .c { font-size: 13px; } }
@@ -539,7 +541,7 @@ footer button { border: 0; background: none; color: var(--link); text-decoration
         <div class="lbl"><span class="lat">Word of the day</span><span class="u">آج کا لفظ</span></div>
         <p class="w">${headHTML(w)}</p>
         ${roman(w) ? `<div class="rom">${esc(roman(w))}</div>` : ""}
-        <p class="gl">${esc(gloss(w))}</p>
+        <p class="gl">${esc(trunc(gloss(w), 80))}</p>
         ${urMean(w) ? `<div class="urm">${esc(urMean(w).split(/[،۔]/)[0])}</div>` : ""}
         <span class="go">Open the word →</span>
       </div></section>
